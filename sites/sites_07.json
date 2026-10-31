@@ -159,5 +159,12 @@
     "url": "https://www.cleverpdf.com/cn",
     "description": "",
     "category": "文档办公"
+  },
+  {
+    "title": "VERT",
+    "icon": "VERT_icon.webp",
+    "url": "https://vert.sh",
+    "description": "",
+    "category": "文档办公"
   }
 ]

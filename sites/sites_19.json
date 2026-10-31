@@ -63,8 +63,8 @@
     "category": "学习教育"
   },
   {
-    "title": "高校名录数据可视化",
-    "icon": "高校名录数据可视化_icon.webp",
+    "title": "高校名录数据库",
+    "icon": "高校名录数据库_icon.webp",
     "url": "https://uni.utities.online",
     "description": "全国高校分布地图查询",
     "category": "学习教育"
@@ -91,8 +91,8 @@
     "category": "学习教育"
   },
   {
-    "title": "你缺失的那门计算机课",
-    "icon": "你缺失的那门计算机课_icon.webp",
+    "title": "计算机课",
+    "icon": "计算机课_icon.webp",
     "url": "https://www.criwits.top/missing",
     "description": "电脑入门课程与知识",
     "category": "学习教育"
@@ -140,20 +140,6 @@
     "category": "学习教育"
   },
   {
-    "title": "格言人",
-    "icon": "格言人_icon.webp",
-    "url": "https://kyrgk.com",
-    "description": "考研政治与公共课备考",
-    "category": "学习教育"
-  },
-  {
-    "title": "格言人-英语",
-    "icon": "格言人-英语_icon.webp",
-    "url": "https://en.kyrgk.com",
-    "description": "四六级与考研英语备考",
-    "category": "学习教育"
-  },
-  {
     "title": "汉语拼音在线学习",
     "icon": "汉语拼音在线学习_icon.webp",
     "url": "https://hanyupinyin.net",
@@ -186,6 +172,13 @@
     "icon": "WeduLab_icon.webp",
     "url": "https://wedulab.com",
     "description": "理科虚拟仿真教学工具",
+    "category": "学习教育"
+  },
+  {
+    "title": "铜匠实验室",
+    "icon": "铜匠实验室_icon.webp",
+    "url": "https://lab.tongjiang.app",
+    "description": "物化生地3D实验课件",
     "category": "学习教育"
   },
   {

@@ -152,5 +152,19 @@
     "url": "https://tabler.io/icons",
     "description": "开源免费界面设计图标",
     "category": "图标符号"
+  },
+  {
+    "title": "SVGLOGO",
+    "icon": "SVGLOGO_icon.webp",
+    "url": "https://svglogo.top/",
+    "description": "收录国内矢量图标素材",
+    "category": "图标符号"
+  },
+  {
+    "title": "QingIcon",
+    "icon": "QingIcon_icon.webp",
+    "url": "https://qingicon.com",
+    "description": "开源中性双风格UI图标",
+    "category": "图标符号"
   }
 ]

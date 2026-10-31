@@ -24,26 +24,26 @@
 
       /* ── CSS 变量 ── */
       :root {
-        --bg: #eeedf2;
+        --bg: #edf0f5;
         --panel: #ffffff;
-        --border: #e5e7eb;
-        --text: #1c1c1e;
-        --text-sub: #8e8e93;
+        --border: #d0d7e2;
+        --text: #1b2028;
+        --text-sub: #858e9c;
         --text-red: #dc2626;
         --bg-red: #fef2f2;
-        --color-blue: #007ee6;
+        --color-blue: #4c77ae;
         --shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
       }
 
       body.dark {
-        --bg: #0f1117;
-        --panel: #181c24;
-        --border: #2c3442;
-        --text: #f3f4f6;
-        --text-sub: #98a2b3;
+        --bg: #171d26;
+        --panel: #232b37;
+        --border: #39434f;
+        --text: #e3e8f0;
+        --text-sub: #9aa5b4;
         --text-red: #f87171;
         --bg-red: #452020;
-        --color-blue: #60a5fa;
+        --color-blue: #6e96c9;
         --shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
       }
 
@@ -154,6 +154,7 @@
         font-weight: 500;
         cursor: pointer;
         transition: all 0.25s ease;
+        text-decoration: none;
       }
       .btn-cancel {
         background: transparent;
@@ -237,7 +238,7 @@
       <!-- 操作按钮 -->
       <div class="btn-wrap">
         <button class="btn-cancel" id="cancelBtn">返回</button>
-        <button class="btn-go" id="goBtn">继续</button>
+        <a class="btn-go" id="goBtn" href="#" rel="noreferrer">继续</a>
       </div>
     </div>
 
@@ -312,15 +313,25 @@
         } catch (e) {}
 
         // ── 跳转 / 取消逻辑 ──
-        var jumped = false,
-          timer = null;
+        var timer = null;
         var countEl = document.getElementById("countdownNum");
+        var goBtn = document.getElementById("goBtn");
+
+        goBtn.href = target;
+
+        goBtn.addEventListener("click", function () {
+          if (timer) {
+            clearInterval(timer);
+            timer = null;
+          }
+        });
 
         function jump() {
-          if (jumped) return;
-          jumped = true;
-          if (timer) clearInterval(timer);
-          location.replace(target);
+          if (timer) {
+            clearInterval(timer);
+            timer = null;
+          }
+          goBtn.click();
         }
 
         function fallbackHome() {
@@ -334,13 +345,9 @@
           }
         }
 
-        document.getElementById("goBtn").addEventListener("click", jump);
-
         document
           .getElementById("cancelBtn")
           .addEventListener("click", function () {
-            if (jumped) return;
-            jumped = true;
             if (timer) {
               clearInterval(timer);
               timer = null;
@@ -358,13 +365,10 @@
           var remain = AUTO_SECONDS;
           if (countEl) countEl.textContent = remain;
           timer = setInterval(function () {
+            if (document.hidden) return;
             remain--;
             if (countEl) countEl.textContent = remain;
-            if (remain <= 0) {
-              clearInterval(timer);
-              timer = null;
-              jump();
-            }
+            if (remain <= 0) jump();
           }, 1000);
         } else {
           var cdEl = document.querySelector(".countdown-text");

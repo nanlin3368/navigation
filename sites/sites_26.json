@@ -7,10 +7,24 @@
     "category": "休闲娱乐"
   },
   {
+    "title": "王牌竞速攻略分享",
+    "icon": "王牌竞速攻略分享_icon.webp",
+    "url": "https://aceracer.top",
+    "description": "游戏资料与攻略信息",
+    "category": "休闲娱乐"
+  },
+  {
     "title": "王牌竞速芯片计算",
     "icon": "王牌竞速芯片计算_icon.webp",
     "url": "https://www.aceracercalc.top",
     "description": "大招能量精密计算器",
+    "category": "休闲娱乐"
+  },
+  {
+    "title": "万象棋谱",
+    "icon": "万象棋谱_icon.webp",
+    "url": "https://whatsyour.fun",
+    "description": "万象棋谱阵容图鉴模拟",
     "category": "休闲娱乐"
   },
   {
@@ -54,7 +68,7 @@
     "url": "https://chinese-chess.gh.miniasp.com",
     "description": "3D互动棋盘对战",
     "category": "休闲娱乐"
-},
+  },
   {
     "title": "grubiks",
     "icon": "grubiks_icon.webp",
@@ -66,7 +80,7 @@
     "title": "3D魔方",
     "icon": "3D魔方_icon.webp",
     "url": "https://game.ur1.fun/cube",
-    "description": "在线3D魔方趣玩",
+    "description": "在线3D魔方计时挑战",
     "category": "休闲娱乐"
   },
   {
@@ -109,6 +123,48 @@
     "icon": "186小游戏_icon.webp",
     "url": "https://game186.com",
     "description": "益智休闲游戏打开即玩",
+    "category": "休闲娱乐"
+  },
+  {
+    "title": "棋艺世界",
+    "icon": "棋艺世界_icon.webp",
+    "url": "https://chess.catqu.com",
+    "description": "棋类游戏在线实时对决",
+    "category": "休闲娱乐"
+  },
+  {
+    "title": "挑战100",
+    "icon": "挑战100_icon.webp",
+    "url": "https://tz100.com",
+    "description": "多款可玩性网页小游戏",
+    "category": "休闲娱乐"
+  },
+  {
+    "title": "脑力技能库",
+    "icon": "脑力技能库_icon.webp",
+    "url": "https://brainskillhub.com/zh",
+    "description": "脑力反应力测试训练",
+    "category": "休闲娱乐"
+  },
+  {
+    "title": "人类基准测试",
+    "icon": "人类基准测试_icon.webp",
+    "url": "https://picktests.com/zh",
+    "description": "反应及思维能力测试",
+    "category": "休闲娱乐"
+  },
+  {
+    "title": "魔方求解器",
+    "icon": "魔方求解器_icon.webp",
+    "url": "https://rubiks-cube-solver.com/zh",
+    "description": "3D魔方还原分步解法",
+    "category": "休闲娱乐"
+  },
+  {
+    "title": "iPhone Duo模拟器",
+    "icon": "iPhone_Duo模拟器_icon.webp",
+    "url": "https://duo.noctrue.com",
+    "description": "iPhone UI预览模拟器",
     "category": "休闲娱乐"
   }
 ]

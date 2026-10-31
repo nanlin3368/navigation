@@ -138,5 +138,12 @@
     "url": "https://id-photo.cn",
     "description": "抠图/换底色/裁剪/排版",
     "category": "图像处理"
+  },
+  {
+    "title": "抠图侠",
+    "icon": "抠图侠_icon.webp",
+    "url": "https://koutuxia.com",
+    "description": "免费在线去除图片背景",
+    "category": "图像处理"
   }
 ]

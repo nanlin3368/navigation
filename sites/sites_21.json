@@ -35,6 +35,13 @@
     "category": "社区论坛"
   },
   {
+    "title": "SegmentFault",
+    "icon": "SegmentFault_icon.webp",
+    "url": "https://segmentfault.com",
+    "description": "思否开发者问答社区",
+    "category": "社区论坛"
+  },
+  {
     "title": "MT 论坛",
     "icon": "MT论坛_icon.webp",
     "url": "https://bbs.binmt.cc",
@@ -49,10 +56,45 @@
     "category": "社区论坛"
   },
   {
-    "title": "SegmentFault",
-    "icon": "SegmentFault_icon.webp",
-    "url": "https://segmentfault.com",
-    "description": "思否开发者问答社区",
+    "title": "NodeSeek",
+    "icon": "NodeSeek_icon.webp",
+    "url": "https://www.nodeseek.com",
+    "description": "",
+    "category": "社区论坛"
+  },
+  {
+    "title": "LinuxDo",
+    "icon": "LinuxDo_icon.webp",
+    "url": "https://linux.do",
+    "description": "",
+    "category": "社区论坛"
+  },
+  {
+    "title": "小众软件官方论坛",
+    "icon": "小众软件官方论坛_icon.webp",
+    "url": "https://meta.appinn.net",
+    "description": "",
+    "category": "社区论坛"
+  },
+  {
+    "title": "NodeLoc",
+    "icon": "NodeLoc_icon.webp",
+    "url": "https://www.nodeloc.com",
+    "description": "",
+    "category": "社区论坛"
+  },
+  {
+    "title": "YGPY 社区",
+    "icon": "YGPY_社区_icon.webp",
+    "url": "https://ygpy.org",
+    "description": "",
+    "category": "社区论坛"
+  },
+  {
+    "title": "奶昔论坛",
+    "icon": "奶昔论坛_icon.webp",
+    "url": "https://forum.naixi.net",
+    "description": "",
     "category": "社区论坛"
   }
 ]

@@ -159,5 +159,12 @@
     "url": "https://www.uupm.cc",
     "description": "AI驱动的界面设计指南",
     "category": "创意设计"
+  },
+  {
+    "title": "前端效果词典",
+    "icon": "前端效果词典_icon.webp",
+    "url": "https://xianxie6.github.io/frontend-effects",
+    "description": "46个网页高级前端动效",
+    "category": "创意设计"
   }
 ]

@@ -1,0 +1,1377 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>车牌号码归属地</title>
+    <meta
+      name="description"
+      content="车牌号码归属地 - 纯本地离线工具，按省份/直辖市分类收录全国车牌号段与对应地区，点击即可一键复制，无需联网，快捷查找。"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="https://nanlin3368.github.io/navigation/assets/picture/logo.svg"
+    />
+    <link
+      rel="icon"
+      href="https://nanlin3368.github.io/navigation/assets/picture/logo.svg"
+      type="image/svg+xml"
+    />
+    <style>
+      /* ── 设计令牌 ── */
+      :root {
+        --bg: #f5f5f7;
+        --card: #ffffff;
+        --ink: #1d1d1f;
+        --sub: #86868b;
+        --accent: #0071e3;
+        --accent-press: #0059b3;
+        --line: rgba(0, 0, 0, 0.08);
+        --radius: 18px;
+        --radius-sm: 12px;
+      }
+
+      /* ── 基础重置 ── */
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+      html {
+        scrollbar-gutter: stable;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family:
+          -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+          "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        min-height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* ── 顶栏 ── */
+      .topbar {
+        text-align: center;
+        padding: max(28px, env(safe-area-inset-top)) 0 18px;
+        flex: 0 0 auto;
+        animation: fadeUp 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+      }
+      .topbar h1 {
+        margin: 0;
+        font-size: 22px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+      .topbar p {
+        margin: 4px 0 0;
+        font-size: 13px;
+        color: var(--sub);
+      }
+
+      /* ── 主容器与入场动画 ── */
+      .app {
+        flex: 1 1 auto;
+        width: 100%;
+        max-width: 1800px;
+        margin: 0 auto;
+        padding: 0 12px calc(30px + env(safe-area-inset-bottom, 0px));
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px) scale(0.96);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+      .panel-settings {
+        animation: fadeUp 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both;
+      }
+      .panel-results {
+        animation: fadeUp 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.22s both;
+      }
+
+      /* ── 卡片与面板 ── */
+      .card {
+        background: var(--card);
+        border-radius: var(--radius);
+        padding: 20px;
+        box-shadow:
+          0 1px 2px rgba(0, 0, 0, 0.04),
+          0 8px 24px rgba(0, 0, 0, 0.05);
+        border: 1px solid var(--line);
+        display: flex;
+        flex-direction: column;
+      }
+      .panel-settings,
+      .panel-results {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      /* ── 区块标题 ── */
+      .section-title {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--sub);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin: 0 0 14px;
+      }
+
+      /* ── 分类按钮（移动端 3 列网格） ── */
+      .category-group {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+      .cat-btn {
+        width: 100%;
+        text-align: center;
+        padding: 10px 4px; /* 缩减左右内边距以适应长名称 */
+        border: 1px solid transparent;
+        background: var(--bg);
+        border-radius: var(--radius-sm);
+        font-size: 12px; /* 稍微缩小字号防止溢出 */
+        font-weight: 500;
+        color: var(--ink);
+        cursor: pointer;
+        transition: all 0.15s ease;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .cat-btn:hover {
+        background: rgba(0, 0, 0, 0.03);
+      }
+      .cat-btn.active {
+        background: var(--accent);
+        color: #fff;
+        font-weight: 600;
+      }
+
+      /* ── 桌面端顶部胶囊分类条（默认隐藏，支持横向滑动） ── */
+      .category-bar-wrap {
+        display: none;
+        position: relative;
+        margin: 0 0 16px;
+      }
+      .category-bar {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 8px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding-bottom: 2px;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+        cursor: grab;
+      }
+      .category-bar::-webkit-scrollbar {
+        display: none;
+      }
+      .category-bar.dragging {
+        cursor: grabbing;
+      }
+      .category-bar.dragging .cat-btn {
+        pointer-events: none;
+      }
+      .category-bar .cat-btn {
+        flex: 0 0 auto;
+        width: auto;
+        padding: 8px 18px;
+        border-radius: 999px;
+        font-size: 13px;
+      }
+
+      /* 两侧渐隐遮罩 */
+      .category-bar-wrap::before,
+      .category-bar-wrap::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 2px;
+        width: 28px;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.2s ease;
+        z-index: 2;
+      }
+      .category-bar-wrap::before {
+        left: 0;
+        background: linear-gradient(
+          to right,
+          var(--card) 15%,
+          rgba(255, 255, 255, 0)
+        );
+      }
+      .category-bar-wrap::after {
+        right: 0;
+        background: linear-gradient(
+          to left,
+          var(--card) 15%,
+          rgba(255, 255, 255, 0)
+        );
+      }
+      .category-bar-wrap.can-scroll-left::before,
+      .category-bar-wrap.can-scroll-right::after {
+        opacity: 1;
+      }
+
+      /* ── 车牌列表与分组 ── */
+      .plate-list {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+      .plate-group {
+        display: flex;
+        flex-direction: column;
+      }
+      .group-title {
+        margin: 0 0 12px;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: var(--ink);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .group-title::after {
+        content: "";
+        flex: 1 1 auto;
+        height: 1px;
+        background: var(--line);
+      }
+      .group-count {
+        font-family: ui-monospace, SFMono-Regular, monospace;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--accent);
+        background: rgba(0, 113, 227, 0.08);
+        padding: 2px 8px;
+        border-radius: 999px;
+      }
+
+      /* ── 车牌网格 ── */
+      .plate-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+        gap: 10px;
+        padding: 4px 0;
+      }
+      .plate-item {
+        background: var(--bg);
+        border-radius: var(--radius-sm);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 4px;
+        cursor: pointer;
+        transition:
+          transform 0.1s ease,
+          background-color 0.15s;
+        user-select: none;
+        border: 1px solid transparent;
+      }
+      .plate-item:hover {
+        background: rgba(0, 0, 0, 0.04);
+        transform: scale(1.06);
+      }
+      .plate-item:active {
+        transform: scale(0.95);
+        background: var(--line);
+      }
+      .plate-code {
+        font-size: 16px;
+        font-weight: 700;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        color: var(--ink);
+        letter-spacing: -0.02em;
+      }
+      .plate-region {
+        font-size: 11px;
+        color: var(--sub);
+        margin-top: 6px;
+        text-align: center;
+        word-break: break-all;
+        line-height: 1.2;
+      }
+      .plate-card {
+        flex: 1;
+      }
+
+      /* ── 滚动容器 ── */
+      .plate-container-scroll {
+        max-height: 600px;
+        overflow-y: auto;
+        padding-right: 6px;
+      }
+
+      /* ── 滚动条 ── */
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(0, 0, 0, 0.15);
+        border-radius: 3px;
+      }
+
+      /* ── Toast ── */
+      .toast {
+        position: fixed;
+        top: max(18px, env(safe-area-inset-top));
+        left: 50%;
+        transform: translateX(-50%) translateY(-12px);
+        background: rgba(28, 28, 30, 0.92);
+        color: #fff;
+        font-size: 14px;
+        font-weight: 500;
+        padding: 12px 22px;
+        border-radius: 999px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          opacity 0.25s ease,
+          transform 0.25s ease;
+        z-index: 100;
+        max-width: calc(100vw - 40px);
+        text-align: center;
+        word-break: break-word;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+
+      /* ── 桌面端双栏（≥860px） ── */
+      @media (min-width: 860px) {
+        .app {
+          flex-direction: row;
+          align-items: flex-start;
+          padding-bottom: 45px;
+        }
+        .panel-settings {
+          display: none;
+        }
+        .category-bar-wrap {
+          display: block;
+        }
+        .panel-results {
+          flex: 1 1 auto;
+          min-width: 0;
+        }
+        .plate-container-scroll {
+          height: 600px;
+          max-height: none;
+        }
+        .plate-list {
+          gap: 32px;
+        }
+      }
+
+      /* ── 减少动效 ── */
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <div class="topbar">
+      <h1>🚗 车牌号码归属地</h1>
+      <p>纯本地分类查阅 · 点击车牌秒级复制</p>
+    </div>
+
+    <div class="app">
+      <div class="panel-settings">
+        <div class="card category-card">
+          <p class="section-title">行政区域</p>
+          <div class="category-group" id="categorySelector"></div>
+        </div>
+      </div>
+
+      <div class="panel-results">
+        <div class="card plate-card">
+          <p class="section-title" id="gridTitle">全部车牌</p>
+
+          <div class="category-bar-wrap" id="categoryBarWrap">
+            <div class="category-bar" id="categoryBar"></div>
+          </div>
+
+          <div class="plate-container-scroll">
+            <div class="plate-list" id="plateGrid"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // ── 关闭历史滚动恢复 ──
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+
+      (function () {
+        "use strict";
+
+        // ── 车牌数据库（使用行政全称） ──
+        const PLATE_DATA = [
+          {
+            name: "北京市",
+            items: [
+              { code: "京A", region: "北京市" },
+              { code: "京B", region: "北京市" },
+              { code: "京C", region: "北京市" },
+              { code: "京D", region: "北京市" },
+              { code: "京E", region: "北京市" },
+              { code: "京F", region: "北京市" },
+              { code: "京G", region: "北京市" },
+              { code: "京H", region: "北京市" },
+              { code: "京J", region: "北京市" },
+              { code: "京K", region: "北京市" },
+              { code: "京L", region: "北京市" },
+              { code: "京M", region: "北京市" },
+              { code: "京N", region: "北京市" },
+              { code: "京P", region: "北京市" },
+              { code: "京Q", region: "北京市" },
+              { code: "京Y", region: "北京市" },
+            ],
+          },
+          {
+            name: "上海市",
+            items: [
+              { code: "沪A", region: "上海市" },
+              { code: "沪B", region: "上海市" },
+              { code: "沪C", region: "上海市(远郊)" },
+              { code: "沪D", region: "上海市" },
+              { code: "沪E", region: "上海市" },
+              { code: "沪F", region: "上海市" },
+              { code: "沪G", region: "上海市" },
+              { code: "沪H", region: "上海市" },
+              { code: "沪J", region: "上海市" },
+              { code: "沪K", region: "上海市" },
+              { code: "沪L", region: "上海市" },
+              { code: "沪R", region: "崇明区" },
+            ],
+          },
+          {
+            name: "天津市",
+            items: [
+              { code: "津A", region: "天津市" },
+              { code: "津B", region: "天津市" },
+              { code: "津C", region: "天津市" },
+              { code: "津D", region: "天津市" },
+              { code: "津E", region: "天津市" },
+              { code: "津F", region: "天津市" },
+              { code: "津G", region: "天津市" },
+              { code: "津H", region: "天津市" },
+              { code: "津J", region: "天津市" },
+              { code: "津K", region: "天津市" },
+              { code: "津L", region: "天津市" },
+            ],
+          },
+          {
+            name: "重庆市",
+            items: [
+              { code: "渝A", region: "主城区" },
+              { code: "渝B", region: "主城区" },
+              { code: "渝C", region: "永川/江津等" },
+              { code: "渝D", region: "重庆市" },
+              { code: "渝F", region: "万州等" },
+              { code: "渝G", region: "涪陵等" },
+              { code: "渝H", region: "黔江等" },
+            ],
+          },
+          {
+            name: "河北省",
+            items: [
+              { code: "冀A", region: "石家庄市" },
+              { code: "冀B", region: "唐山市" },
+              { code: "冀C", region: "秦皇岛市" },
+              { code: "冀D", region: "邯郸市" },
+              { code: "冀E", region: "邢台市" },
+              { code: "冀F", region: "保定市" },
+              { code: "冀G", region: "张家口市" },
+              { code: "冀H", region: "承德市" },
+              { code: "冀J", region: "沧州市" },
+              { code: "冀R", region: "廊坊市" },
+              { code: "冀T", region: "衡水市" },
+              { code: "冀X", region: "雄安新区" },
+            ],
+          },
+          {
+            name: "河南省",
+            items: [
+              { code: "豫A", region: "郑州市" },
+              { code: "豫B", region: "开封市" },
+              { code: "豫C", region: "洛阳市" },
+              { code: "豫D", region: "平顶山市" },
+              { code: "豫E", region: "安阳市" },
+              { code: "豫F", region: "鹤壁市" },
+              { code: "豫G", region: "新乡市" },
+              { code: "豫H", region: "焦作市" },
+              { code: "豫J", region: "濮阳市" },
+              { code: "豫K", region: "许昌市" },
+              { code: "豫L", region: "漯河市" },
+              { code: "豫M", region: "三门峡市" },
+              { code: "豫N", region: "商丘市" },
+              { code: "豫P", region: "周口市" },
+              { code: "豫Q", region: "驻马店市" },
+              { code: "豫R", region: "南阳市" },
+              { code: "豫S", region: "信阳市" },
+              { code: "豫U", region: "济源市" },
+              { code: "豫V", region: "郑州市" },
+            ],
+          },
+          {
+            name: "云南省",
+            items: [
+              { code: "云A", region: "昆明市" },
+              { code: "云C", region: "昭通市" },
+              { code: "云D", region: "曲靖市" },
+              { code: "云E", region: "楚雄州" },
+              { code: "云F", region: "玉溪市" },
+              { code: "云G", region: "红河州" },
+              { code: "云H", region: "文山州" },
+              { code: "云J", region: "普洱市" },
+              { code: "云K", region: "西双版纳" },
+              { code: "云L", region: "大理州" },
+              { code: "云M", region: "保山市" },
+              { code: "云N", region: "德宏州" },
+              { code: "云P", region: "丽江市" },
+              { code: "云Q", region: "怒江州" },
+              { code: "云R", region: "迪庆州" },
+              { code: "云S", region: "临沧市" },
+            ],
+          },
+          {
+            name: "辽宁省",
+            items: [
+              { code: "辽A", region: "沈阳市" },
+              { code: "辽B", region: "大连市" },
+              { code: "辽C", region: "鞍山市" },
+              { code: "辽D", region: "抚顺市" },
+              { code: "辽E", region: "本溪市" },
+              { code: "辽F", region: "丹东市" },
+              { code: "辽G", region: "锦州市" },
+              { code: "辽H", region: "营口市" },
+              { code: "辽J", region: "阜新市" },
+              { code: "辽K", region: "辽阳市" },
+              { code: "辽L", region: "盘锦市" },
+              { code: "辽M", region: "铁岭市" },
+              { code: "辽N", region: "朝阳市" },
+              { code: "辽P", region: "葫芦岛市" },
+            ],
+          },
+          {
+            name: "黑龙江省",
+            items: [
+              { code: "黑A", region: "哈尔滨市" },
+              { code: "黑B", region: "齐齐哈尔市" },
+              { code: "黑C", region: "牡丹江市" },
+              { code: "黑D", region: "佳木斯市" },
+              { code: "黑E", region: "大庆市" },
+              { code: "黑F", region: "伊春市" },
+              { code: "黑G", region: "鸡西市" },
+              { code: "黑H", region: "鹤岗市" },
+              { code: "黑J", region: "双鸭山市" },
+              { code: "黑K", region: "七台河市" },
+              { code: "黑L", region: "哈尔滨市" },
+              { code: "黑M", region: "绥化市" },
+              { code: "黑N", region: "黑河市" },
+              { code: "黑P", region: "大兴安岭" },
+            ],
+          },
+          {
+            name: "湖南省",
+            items: [
+              { code: "湘A", region: "长沙市" },
+              { code: "湘B", region: "株洲市" },
+              { code: "湘C", region: "湘潭市" },
+              { code: "湘D", region: "衡阳市" },
+              { code: "湘E", region: "邵阳市" },
+              { code: "湘F", region: "岳阳市" },
+              { code: "湘G", region: "张家界市" },
+              { code: "湘H", region: "益阳市" },
+              { code: "湘J", region: "常德市" },
+              { code: "湘K", region: "娄底市" },
+              { code: "湘L", region: "郴州市" },
+              { code: "湘M", region: "永州市" },
+              { code: "湘N", region: "怀化市" },
+              { code: "湘U", region: "湘西州" },
+            ],
+          },
+          {
+            name: "安徽省",
+            items: [
+              { code: "皖A", region: "合肥市" },
+              { code: "皖B", region: "芜湖市" },
+              { code: "皖C", region: "蚌埠市" },
+              { code: "皖D", region: "淮南市" },
+              { code: "皖E", region: "马鞍山市" },
+              { code: "皖F", region: "淮北市" },
+              { code: "皖G", region: "铜陵市" },
+              { code: "皖H", region: "安庆市" },
+              { code: "皖J", region: "黄山市" },
+              { code: "皖K", region: "阜阳市" },
+              { code: "皖L", region: "宿州市" },
+              { code: "皖M", region: "滁州市" },
+              { code: "皖N", region: "六安市" },
+              { code: "皖P", region: "宣城市" },
+              { code: "皖R", region: "池州市" },
+              { code: "皖S", region: "亳州市" },
+            ],
+          },
+          {
+            name: "山东省",
+            items: [
+              { code: "鲁A", region: "济南市" },
+              { code: "鲁B", region: "青岛市" },
+              { code: "鲁C", region: "淄博市" },
+              { code: "鲁D", region: "枣庄市" },
+              { code: "鲁E", region: "东营市" },
+              { code: "鲁F", region: "烟台市" },
+              { code: "鲁G", region: "潍坊市" },
+              { code: "鲁H", region: "济宁市" },
+              { code: "鲁J", region: "泰安市" },
+              { code: "鲁K", region: "威海市" },
+              { code: "鲁L", region: "日照市" },
+              { code: "鲁M", region: "滨州市" },
+              { code: "鲁N", region: "德州市" },
+              { code: "鲁P", region: "聊城市" },
+              { code: "鲁Q", region: "临沂市" },
+              { code: "鲁R", region: "菏泽市" },
+              { code: "鲁S", region: "济南市(莱芜)" },
+              { code: "鲁U", region: "青岛市" },
+              { code: "鲁V", region: "潍坊市" },
+              { code: "鲁Y", region: "烟台市" },
+            ],
+          },
+          {
+            name: "新疆维吾尔自治区",
+            items: [
+              { code: "新A", region: "乌鲁木齐市" },
+              { code: "新B", region: "昌吉州" },
+              { code: "新C", region: "石河子市" },
+              { code: "新D", region: "奎屯市" },
+              { code: "新E", region: "博尔塔拉州" },
+              { code: "新F", region: "伊犁州" },
+              { code: "新G", region: "塔城地区" },
+              { code: "新H", region: "阿勒泰地区" },
+              { code: "新J", region: "克拉玛依市" },
+              { code: "新K", region: "吐鲁番市" },
+              { code: "新L", region: "哈密市" },
+              { code: "新M", region: "巴音郭楞州" },
+              { code: "新N", region: "阿克苏地区" },
+              { code: "新P", region: "克孜勒苏州" },
+              { code: "新Q", region: "喀什地区" },
+              { code: "新R", region: "和田地区" },
+            ],
+          },
+          {
+            name: "江苏省",
+            items: [
+              { code: "苏A", region: "南京市" },
+              { code: "苏B", region: "无锡市" },
+              { code: "苏C", region: "徐州市" },
+              { code: "苏D", region: "常州市" },
+              { code: "苏E", region: "苏州市" },
+              { code: "苏F", region: "南通市" },
+              { code: "苏G", region: "连云港市" },
+              { code: "苏H", region: "淮安市" },
+              { code: "苏J", region: "盐城市" },
+              { code: "苏K", region: "扬州市" },
+              { code: "苏L", region: "镇江市" },
+              { code: "苏M", region: "泰州市" },
+              { code: "苏N", region: "宿迁市" },
+              { code: "苏U", region: "苏州市" },
+            ],
+          },
+          {
+            name: "浙江省",
+            items: [
+              { code: "浙A", region: "杭州市" },
+              { code: "浙B", region: "宁波市" },
+              { code: "浙C", region: "温州市" },
+              { code: "浙D", region: "绍兴市" },
+              { code: "浙E", region: "湖州市" },
+              { code: "浙F", region: "嘉兴市" },
+              { code: "浙G", region: "金华市" },
+              { code: "浙H", region: "衢州市" },
+              { code: "浙J", region: "台州市" },
+              { code: "浙K", region: "丽水市" },
+              { code: "浙L", region: "舟山市" },
+            ],
+          },
+          {
+            name: "江西省",
+            items: [
+              { code: "赣A", region: "南昌市" },
+              { code: "赣B", region: "赣州市" },
+              { code: "赣C", region: "宜春市" },
+              { code: "赣D", region: "吉安市" },
+              { code: "赣E", region: "上饶市" },
+              { code: "赣F", region: "抚州市" },
+              { code: "赣G", region: "九江市" },
+              { code: "赣H", region: "景德镇市" },
+              { code: "赣J", region: "萍乡市" },
+              { code: "赣K", region: "新余市" },
+              { code: "赣L", region: "鹰潭市" },
+              { code: "赣M", region: "南昌市" },
+            ],
+          },
+          {
+            name: "湖北省",
+            items: [
+              { code: "鄂A", region: "武汉市" },
+              { code: "鄂B", region: "黄石市" },
+              { code: "鄂C", region: "十堰市" },
+              { code: "鄂D", region: "荆州市" },
+              { code: "鄂E", region: "宜昌市" },
+              { code: "鄂F", region: "襄阳市" },
+              { code: "鄂G", region: "鄂州市" },
+              { code: "鄂H", region: "荆门市" },
+              { code: "鄂J", region: "黄冈市" },
+              { code: "鄂K", region: "孝感市" },
+              { code: "鄂L", region: "咸宁市" },
+              { code: "鄂M", region: "仙桃市" },
+              { code: "鄂N", region: "潜江市" },
+              { code: "鄂P", region: "神农架林区" },
+              { code: "鄂Q", region: "恩施州" },
+              { code: "鄂R", region: "天门市" },
+              { code: "鄂S", region: "随州市" },
+            ],
+          },
+          {
+            name: "广西壮族自治区",
+            items: [
+              { code: "桂A", region: "南宁市" },
+              { code: "桂B", region: "柳州市" },
+              { code: "桂C", region: "桂林市" },
+              { code: "桂D", region: "梧州市" },
+              { code: "桂E", region: "北海市" },
+              { code: "桂F", region: "崇左市" },
+              { code: "桂G", region: "来宾市" },
+              { code: "桂H", region: "桂林市" },
+              { code: "桂J", region: "贺州市" },
+              { code: "桂K", region: "玉林市" },
+              { code: "桂L", region: "百色市" },
+              { code: "桂M", region: "河池市" },
+              { code: "桂N", region: "钦州市" },
+              { code: "桂P", region: "防城港市" },
+              { code: "桂R", region: "贵港市" },
+            ],
+          },
+          {
+            name: "甘肃省",
+            items: [
+              { code: "甘A", region: "兰州市" },
+              { code: "甘B", region: "嘉峪关市" },
+              { code: "甘C", region: "金昌市" },
+              { code: "甘D", region: "白银市" },
+              { code: "甘E", region: "天水市" },
+              { code: "甘F", region: "酒泉市" },
+              { code: "甘G", region: "张掖市" },
+              { code: "甘H", region: "武威市" },
+              { code: "甘J", region: "定西市" },
+              { code: "甘K", region: "陇南市" },
+              { code: "甘L", region: "平凉市" },
+              { code: "甘M", region: "庆阳市" },
+              { code: "甘N", region: "临夏州" },
+              { code: "甘P", region: "甘南州" },
+            ],
+          },
+          {
+            name: "山西省",
+            items: [
+              { code: "晋A", region: "太原市" },
+              { code: "晋B", region: "大同市" },
+              { code: "晋C", region: "阳泉市" },
+              { code: "晋D", region: "长治市" },
+              { code: "晋E", region: "晋城市" },
+              { code: "晋F", region: "朔州市" },
+              { code: "晋H", region: "忻州市" },
+              { code: "晋J", region: "吕梁市" },
+              { code: "晋K", region: "晋中市" },
+              { code: "晋L", region: "临汾市" },
+              { code: "晋M", region: "运城市" },
+            ],
+          },
+          {
+            name: "内蒙古自治区",
+            items: [
+              { code: "蒙A", region: "呼和浩特市" },
+              { code: "蒙B", region: "包头市" },
+              { code: "蒙C", region: "乌海市" },
+              { code: "蒙D", region: "赤峰市" },
+              { code: "蒙E", region: "呼伦贝尔市" },
+              { code: "蒙F", region: "兴安盟" },
+              { code: "蒙G", region: "锡林郭勒盟" },
+              { code: "蒙H", region: "乌兰察布市" },
+              { code: "蒙J", region: "鄂尔多斯市" },
+              { code: "蒙K", region: "巴彦淖尔市" },
+              { code: "蒙L", region: "阿拉善盟" },
+            ],
+          },
+          {
+            name: "陕西省",
+            items: [
+              { code: "陕A", region: "西安市" },
+              { code: "陕B", region: "铜川市" },
+              { code: "陕C", region: "宝鸡市" },
+              { code: "陕D", region: "咸阳市" },
+              { code: "陕E", region: "渭南市" },
+              { code: "陕F", region: "汉中市" },
+              { code: "陕G", region: "安康市" },
+              { code: "陕H", region: "商洛市" },
+              { code: "陕J", region: "延安市" },
+              { code: "陕K", region: "榆林市" },
+            ],
+          },
+          {
+            name: "吉林省",
+            items: [
+              { code: "吉A", region: "长春市" },
+              { code: "吉B", region: "吉林市" },
+              { code: "吉C", region: "四平市" },
+              { code: "吉D", region: "辽源市" },
+              { code: "吉E", region: "通化市" },
+              { code: "吉F", region: "白山市" },
+              { code: "吉G", region: "白城市" },
+              { code: "吉H", region: "延边州" },
+              { code: "吉J", region: "松原市" },
+            ],
+          },
+          {
+            name: "福建省",
+            items: [
+              { code: "闽A", region: "福州市" },
+              { code: "闽B", region: "莆田市" },
+              { code: "闽C", region: "泉州市" },
+              { code: "闽D", region: "厦门市" },
+              { code: "闽E", region: "漳州市" },
+              { code: "闽F", region: "龙岩市" },
+              { code: "闽G", region: "三明市" },
+              { code: "闽H", region: "南平市" },
+              { code: "闽J", region: "宁德市" },
+            ],
+          },
+          {
+            name: "贵州省",
+            items: [
+              { code: "贵A", region: "贵阳市" },
+              { code: "贵B", region: "六盘水市" },
+              { code: "贵C", region: "遵义市" },
+              { code: "贵D", region: "铜仁市" },
+              { code: "贵E", region: "黔西南州" },
+              { code: "贵F", region: "毕节市" },
+              { code: "贵G", region: "安顺市" },
+              { code: "贵H", region: "黔东南州" },
+              { code: "贵J", region: "黔南州" },
+            ],
+          },
+          {
+            name: "广东省",
+            items: [
+              { code: "粤A", region: "广州市" },
+              { code: "粤B", region: "深圳市" },
+              { code: "粤C", region: "珠海市" },
+              { code: "粤D", region: "汕头市" },
+              { code: "粤E", region: "佛山市" },
+              { code: "粤F", region: "韶关市" },
+              { code: "粤G", region: "湛江市" },
+              { code: "粤H", region: "肇庆市" },
+              { code: "粤J", region: "江门市" },
+              { code: "粤K", region: "茂名市" },
+              { code: "粤L", region: "惠州市" },
+              { code: "粤M", region: "梅州市" },
+              { code: "粤N", region: "汕尾市" },
+              { code: "粤P", region: "河源市" },
+              { code: "粤Q", region: "阳江市" },
+              { code: "粤R", region: "清远市" },
+              { code: "粤S", region: "东莞市" },
+              { code: "粤T", region: "中山市" },
+              { code: "粤U", region: "潮州市" },
+              { code: "粤V", region: "揭阳市" },
+              { code: "粤W", region: "云浮市" },
+              { code: "粤X", region: "顺德区" },
+              { code: "粤Y", region: "南海区" },
+              { code: "粤Z", region: "港澳入境" },
+            ],
+          },
+          {
+            name: "四川省",
+            items: [
+              { code: "川A", region: "成都市" },
+              { code: "川B", region: "绵阳市" },
+              { code: "川C", region: "自贡市" },
+              { code: "川D", region: "攀枝花市" },
+              { code: "川E", region: "泸州市" },
+              { code: "川F", region: "德阳市" },
+              { code: "川H", region: "广元市" },
+              { code: "川J", region: "遂宁市" },
+              { code: "川K", region: "内江市" },
+              { code: "川L", region: "乐山市" },
+              { code: "川Q", region: "宜宾市" },
+              { code: "川R", region: "南充市" },
+              { code: "川S", region: "达州市" },
+              { code: "川T", region: "雅安市" },
+              { code: "川U", region: "阿坝州" },
+              { code: "川V", region: "甘孜州" },
+              { code: "川W", region: "凉山州" },
+              { code: "川Z", region: "眉山市" },
+            ],
+          },
+          {
+            name: "青海省",
+            items: [
+              { code: "青A", region: "西宁市" },
+              { code: "青B", region: "海东市" },
+              { code: "青C", region: "海北州" },
+              { code: "青D", region: "黄南州" },
+              { code: "青E", region: "海南州" },
+              { code: "青F", region: "果洛州" },
+              { code: "青G", region: "玉树州" },
+              { code: "青H", region: "海西州" },
+            ],
+          },
+          {
+            name: "西藏自治区",
+            items: [
+              { code: "藏A", region: "拉萨市" },
+              { code: "藏B", region: "昌都市" },
+              { code: "藏C", region: "山南市" },
+              { code: "藏D", region: "日喀则市" },
+              { code: "藏E", region: "那曲市" },
+              { code: "藏F", region: "阿里地区" },
+              { code: "藏G", region: "林芝市" },
+            ],
+          },
+          {
+            name: "海南省",
+            items: [
+              { code: "琼A", region: "海口市" },
+              { code: "琼B", region: "三亚市" },
+              { code: "琼C", region: "琼海市等" },
+              { code: "琼D", region: "五指山市等" },
+              { code: "琼E", region: "洋浦开发区" },
+              { code: "琼F", region: "儋州市" },
+            ],
+          },
+          {
+            name: "宁夏回族自治区",
+            items: [
+              { code: "宁A", region: "银川市" },
+              { code: "宁B", region: "石嘴山市" },
+              { code: "宁C", region: "吴忠市" },
+              { code: "宁D", region: "固原市" },
+              { code: "宁E", region: "中卫市" },
+            ],
+          },
+        ];
+
+        const ALL_INDEX = -1;
+        const TOTAL = PLATE_DATA.reduce((sum, c) => sum + c.items.length, 0);
+
+        // ── DOM 引用 ──
+        const categorySelector = document.getElementById("categorySelector");
+        const categoryBar = document.getElementById("categoryBar");
+        const categoryBarWrap = document.getElementById("categoryBarWrap");
+        const plateGrid = document.getElementById("plateGrid");
+        const gridTitle = document.getElementById("gridTitle");
+        const toast = document.getElementById("toast");
+
+        // ── 状态：默认选中「全部」 ──
+        let activeIndex = ALL_INDEX;
+
+        // ── 提示条 ──
+        let toastTimer = null;
+        function showToast(msg) {
+          toast.textContent = msg || "操作成功";
+          toast.classList.add("show");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => toast.classList.remove("show"), 1500);
+        }
+
+        // ── 剪贴板 ──
+        function copyToClipboard(text) {
+          if (navigator.clipboard && window.isSecureContext) {
+            return navigator.clipboard.writeText(text);
+          }
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          return Promise.resolve();
+        }
+
+        // ── 单个车牌卡片 HTML ──
+        function itemHTML(item) {
+          return `
+            <div class="plate-item" title="点击复制 ${item.code}">
+              <div class="plate-code">${item.code}</div>
+              <div class="plate-region">${item.region}</div>
+            </div>`;
+        }
+
+        // ── 渲染车牌 ──
+        function renderPlates(index) {
+          if (index === ALL_INDEX) {
+            gridTitle.textContent = `全部车牌 (${TOTAL})`;
+            plateGrid.innerHTML = PLATE_DATA.map(
+              (cat) => `
+                <section class="plate-group">
+                  <p class="group-title">
+                    ${cat.name}
+                    <span class="group-count">${cat.items.length}</span>
+                  </p>
+                  <div class="plate-grid">${cat.items.map(itemHTML).join("")}</div>
+                </section>`,
+            ).join("");
+          } else {
+            const category = PLATE_DATA[index];
+            gridTitle.textContent = `${category.name} (${category.items.length})`;
+            plateGrid.innerHTML = `<div class="plate-grid">${category.items
+              .map(itemHTML)
+              .join("")}</div>`;
+          }
+
+          plateGrid.querySelectorAll(".plate-item").forEach((itemEl) => {
+            itemEl.addEventListener("click", () => {
+              const code = itemEl.querySelector(".plate-code").textContent;
+              const region = itemEl.querySelector(".plate-region").textContent;
+              copyToClipboard(code).then(() =>
+                showToast(`✅ 成功复制车牌: ${code} (${region})`),
+              );
+            });
+          });
+        }
+
+        // ── 同步两侧按钮激活态 ──
+        function syncActive() {
+          document.querySelectorAll(".cat-btn").forEach((btn) => {
+            btn.classList.toggle(
+              "active",
+              parseInt(btn.dataset.index, 10) === activeIndex,
+            );
+          });
+        }
+
+        // ── 渲染分类 ──
+        function renderCategories() {
+          const allBtn = `<button class="cat-btn" data-index="${ALL_INDEX}">全部</button>`;
+          const base = PLATE_DATA.map(
+            (cat, idx) =>
+              `<button class="cat-btn" data-index="${idx}">${cat.name}</button>`,
+          ).join("");
+
+          categorySelector.innerHTML = allBtn + base;
+          categoryBar.innerHTML = allBtn + base;
+
+          document.querySelectorAll(".cat-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              activeIndex = parseInt(btn.dataset.index, 10);
+              syncActive();
+              renderPlates(activeIndex);
+            });
+          });
+
+          syncActive();
+        }
+
+        // ── 桌面端分类条：横向滑动增强 ──
+        function initCategoryBarScroll() {
+          if (!categoryBar || !categoryBarWrap) return;
+
+          let rafId = null;
+
+          function updateEdgeFade() {
+            rafId = null;
+            const maxScroll = categoryBar.scrollWidth - categoryBar.clientWidth;
+            if (maxScroll <= 1) {
+              categoryBarWrap.classList.remove(
+                "can-scroll-left",
+                "can-scroll-right",
+              );
+              return;
+            }
+            categoryBarWrap.classList.toggle(
+              "can-scroll-left",
+              categoryBar.scrollLeft > 1,
+            );
+            categoryBarWrap.classList.toggle(
+              "can-scroll-right",
+              categoryBar.scrollLeft < maxScroll - 1,
+            );
+          }
+
+          function scheduleEdgeFade() {
+            if (rafId === null) rafId = requestAnimationFrame(updateEdgeFade);
+          }
+
+          categoryBar.addEventListener("scroll", scheduleEdgeFade, {
+            passive: true,
+          });
+          window.addEventListener("resize", scheduleEdgeFade);
+
+          if (typeof ResizeObserver !== "undefined") {
+            new ResizeObserver(scheduleEdgeFade).observe(categoryBar);
+          }
+
+          // ── 滚轮 → 横向 ──
+          categoryBar.addEventListener(
+            "wheel",
+            (e) => {
+              const maxScroll =
+                categoryBar.scrollWidth - categoryBar.clientWidth;
+              if (maxScroll <= 1) return;
+
+              const delta =
+                Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+              if (!delta) return;
+
+              const atStart = categoryBar.scrollLeft <= 0 && delta < 0;
+              const atEnd =
+                categoryBar.scrollLeft >= maxScroll - 1 && delta > 0;
+              if (atStart || atEnd) return;
+
+              e.preventDefault();
+              categoryBar.scrollLeft += delta;
+              scheduleEdgeFade();
+            },
+            { passive: false },
+          );
+
+          // ── 鼠标拖拽 ──
+          let dragId = null;
+          let startX = 0;
+          let startScrollLeft = 0;
+          let dragged = false;
+          let suppressClick = false;
+          let suppressTimer = null;
+
+          categoryBar.addEventListener("pointerdown", (e) => {
+            if (e.pointerType !== "mouse" || e.button !== 0) return;
+            dragId = e.pointerId;
+            startX = e.clientX;
+            startScrollLeft = categoryBar.scrollLeft;
+            dragged = false;
+          });
+
+          categoryBar.addEventListener("pointermove", (e) => {
+            if (dragId === null || e.pointerId !== dragId) return;
+            const dx = e.clientX - startX;
+            if (!dragged) {
+              if (Math.abs(dx) < 5) return;
+              dragged = true;
+              categoryBar.classList.add("dragging");
+              categoryBar.setPointerCapture(dragId);
+            }
+            categoryBar.scrollLeft = startScrollLeft - dx;
+            e.preventDefault();
+            scheduleEdgeFade();
+          });
+
+          function endDrag(e) {
+            if (dragId === null || (e && e.pointerId !== dragId)) return;
+            categoryBar.classList.remove("dragging");
+            if (
+              categoryBar.hasPointerCapture &&
+              categoryBar.hasPointerCapture(dragId)
+            ) {
+              categoryBar.releasePointerCapture(dragId);
+            }
+            if (dragged) {
+              suppressClick = true;
+              clearTimeout(suppressTimer);
+              suppressTimer = setTimeout(() => {
+                suppressClick = false;
+              }, 350);
+            }
+            dragId = null;
+            dragged = false;
+          }
+
+          categoryBar.addEventListener("pointerup", endDrag);
+          categoryBar.addEventListener("pointercancel", endDrag);
+
+          categoryBar.addEventListener(
+            "click",
+            (e) => {
+              if (!suppressClick) return;
+              e.preventDefault();
+              e.stopPropagation();
+              suppressClick = false;
+              clearTimeout(suppressTimer);
+            },
+            true,
+          );
+
+          scheduleEdgeFade();
+        }
+
+        // ── 初始化 ──
+        renderCategories();
+        renderPlates(activeIndex);
+        initCategoryBarScroll();
+      })();
+    </script>
+
+    <script>
+      (function () {
+        "use strict";
+
+        function _isDarkMode() {
+          var htmlTheme = document.documentElement.getAttribute("data-theme");
+          var bodyTheme = document.body
+            ? document.body.getAttribute("data-theme")
+            : null;
+          if (htmlTheme === "dark" || bodyTheme === "dark") return true;
+          if (htmlTheme === "light" || bodyTheme === "light") return false;
+          if (document.body && document.body.classList.contains("dark"))
+            return true;
+          try {
+            var bg = getComputedStyle(document.documentElement)
+              .getPropertyValue("--primary-bg")
+              .trim();
+            if (bg) {
+              var hex = bg.replace("#", "");
+              if (hex.length >= 2) {
+                return parseInt(hex.substring(0, 2), 16) < 80;
+              }
+            }
+          } catch (err) {}
+          return (
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches
+          );
+        }
+
+        (function _injectUserSelectCSS() {
+          var style = document.createElement("style");
+          style.id = "security-user-select";
+          style.textContent = [
+            "body{",
+            "  user-select:none;",
+            "  -webkit-user-select:none;",
+            "  -moz-user-select:none;",
+            "  -ms-user-select:none;",
+            "}",
+            "input,textarea{",
+            "  user-select:text;",
+            "  -webkit-user-select:text;",
+            "}",
+          ].join("\n");
+          (document.head || document.documentElement).appendChild(style);
+        })();
+
+        document.addEventListener("copy", function (e) {
+          var tag =
+            e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
+          if (tag !== "input" && tag !== "textarea") {
+            e.preventDefault();
+            if (e.clipboardData) e.clipboardData.setData("text/plain", "");
+          }
+        });
+
+        document.addEventListener("cut", function (e) {
+          var tag =
+            e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
+          if (tag !== "input" && tag !== "textarea") {
+            e.preventDefault();
+          }
+        });
+
+        document.addEventListener("contextmenu", function (e) {
+          e.preventDefault();
+        });
+
+        document.addEventListener("keydown", function (e) {
+          var key = (e.key || "").toLowerCase();
+
+          if (e.ctrlKey || e.metaKey) {
+            if (key === "s") {
+              e.preventDefault();
+              return false;
+            }
+
+            if (["+", "-", "=", "0"].includes(e.key)) {
+              e.preventDefault();
+              return false;
+            }
+          }
+        });
+
+        document.addEventListener(
+          "touchmove",
+          function (e) {
+            if (e.touches.length > 1) e.preventDefault();
+          },
+          { passive: false },
+        );
+
+        document.addEventListener(
+          "gesturestart",
+          function (e) {
+            e.preventDefault();
+          },
+          { passive: false },
+        );
+        document.addEventListener(
+          "gesturechange",
+          function (e) {
+            e.preventDefault();
+          },
+          { passive: false },
+        );
+        document.addEventListener(
+          "gestureend",
+          function (e) {
+            e.preventDefault();
+          },
+          { passive: false },
+        );
+
+        window.addEventListener(
+          "wheel",
+          function (e) {
+            if (e.ctrlKey || e.metaKey) e.preventDefault();
+          },
+          { passive: false },
+        );
+      })();
+    </script>
+  </body>
+</html>

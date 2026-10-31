@@ -217,10 +217,24 @@
     "category": "更多站点"
   },
   {
+    "title": "Larkmap",
+    "icon": "Larkmap_icon.webp",
+    "url": "https://larkmap.com",
+    "description": "优质网络工具快速导航",
+    "category": "更多站点"
+  },
+  {
     "title": "仓库列表",
     "icon": "仓库列表_icon.webp",
     "url": "https://gitshare.luler.top",
     "description": "精选开源项目仓库导航",
+    "category": "更多站点"
+  },
+  {
+    "title": "追剧么指南",
+    "icon": "追剧么指南_icon.webp",
+    "url": "https://zhuiju.me",
+    "description": "追剧影视资源导航站",
     "category": "更多站点"
   },
   {
