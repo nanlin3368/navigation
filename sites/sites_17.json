@@ -2,7 +2,7 @@
   {
     "title": "科普中国 Lite",
     "icon": "科普中国_Lite_icon.webp",
-    "url": "https://m.kepuchina.cn/headline",
+    "url": "https://m.kepuchina.cn",
     "description": "科学知识与科普资讯",
     "category": "知识科普"
   },
@@ -144,6 +144,27 @@
     "icon": "七政_icon.webp",
     "url": "https://dipper.bunai.cc",
     "description": "三维轨道与历象示意图",
+    "category": "知识科普"
+  },
+  {
+    "title": "中国百科网",
+    "icon": "中国百科网_icon.webp",
+    "url": "https://www.zgbk.com",
+    "description": "国家权威知识查询平台",
+    "category": "知识科普"
+  },
+  {
+    "title": "求索百科",
+    "icon": "求索百科_icon.webp",
+    "url": "https://www.qiusuobk.com",
+    "description": "综合性在线百科知识",
+    "category": "知识科普"
+  },
+  {
+    "title": "好百科",
+    "icon": "好百科_icon.webp",
+    "url": "https://www.haobaike.net",
+    "description": "生活知识问答分享平台",
     "category": "知识科普"
   }
 ]

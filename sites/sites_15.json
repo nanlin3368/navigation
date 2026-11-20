@@ -7,6 +7,13 @@
     "category": "视觉灵感"
   },
   {
+    "title": "Camarts",
+    "icon": "Camarts_icon.webp",
+    "url": "https://camarts.app",
+    "description": "世界各地旅行摄影照片",
+    "category": "视觉灵感"
+  },
+  {
     "title": "Unsplash",
     "icon": "Unsplash_icon.webp",
     "url": "https://unsplash.com",
@@ -18,13 +25,6 @@
     "icon": "Pexels_icon.webp",
     "url": "https://www.pexels.com/zh-cn/",
     "description": "免费图片与视频素材",
-    "category": "视觉灵感"
-  },
-  {
-    "title": "Camarts",
-    "icon": "Camarts_icon.webp",
-    "url": "https://camarts.app",
-    "description": "世界各地旅行摄影照片",
     "category": "视觉灵感"
   },
   {
@@ -172,6 +172,13 @@
     "icon": "日本海景车站_icon.webp",
     "url": "https://seaside-station.com",
     "description": "日本海景火车站影像",
+    "category": "视觉灵感"
+  },
+  {
+    "title": "看吧 · 光影之间",
+    "icon": "看吧_光影之间_icon.webp",
+    "url": "https://kan8.org",
+    "description": "西方经典绘画艺术赏析",
     "category": "视觉灵感"
   }
 ]

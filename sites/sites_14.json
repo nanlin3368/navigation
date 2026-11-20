@@ -129,13 +129,13 @@
     "title": "IP as Logo",
     "icon": "IP_as_Logo_icon.webp",
     "url": "https://ipaslogo.com",
-    "description": "开源原创吉祥物Logo",
+    "description": "开源原创吉祥物 Logo",
     "category": "图标符号"
   },
   {
     "title": "Logoinspo",
     "icon": "Logoinspo_icon.webp",
-    "url": "https://www.logoinspo.com/",
+    "url": "https://www.logoinspo.com",
     "description": "精选真实和虚构标志",
     "category": "图标符号"
   },
@@ -156,7 +156,7 @@
   {
     "title": "SVGLOGO",
     "icon": "SVGLOGO_icon.webp",
-    "url": "https://svglogo.top/",
+    "url": "https://svglogo.top",
     "description": "收录国内矢量图标素材",
     "category": "图标符号"
   },
@@ -165,6 +165,62 @@
     "icon": "QingIcon_icon.webp",
     "url": "https://qingicon.com",
     "description": "开源中性双风格UI图标",
+    "category": "图标符号"
+  },
+  {
+    "title": "App Icon Gallery",
+    "icon": "App_Icon_Gallery_icon.webp",
+    "url": "https://appicongallery.com",
+    "description": "IOS应用图标灵感库",
+    "category": "图标符号"
+  },
+  {
+    "title": "UIED SVG",
+    "icon": "UIED_SVG_icon.webp",
+    "url": "https://uiedsvg.com",
+    "description": "国内外知名品牌 Logo",
+    "category": "图标符号"
+  },
+  {
+    "title": "FreeSVGLab",
+    "icon": "FreeSVGLab_icon.webp",
+    "url": "https://freesvglab.com",
+    "description": "10种独特风格矢量图标",
+    "category": "图标符号"
+  },
+  {
+    "title": "Freeicon",
+    "icon": "Freeicon_icon.webp",
+    "url": "https://freeicon.com/zh-cn",
+    "description": "视觉风格多元现代图标",
+    "category": "图标符号"
+  },
+  {
+    "title": "图标集",
+    "icon": "图标集_icon.webp",
+    "url": "https://www.tubiao.cn",
+    "description": "应用图标集与设计素材",
+    "category": "图标符号"
+  },
+  {
+    "title": "SVG 图标库",
+    "icon": "SVG_图标库_icon.webp",
+    "url": "https://piox.me",
+    "description": "品牌视觉SVG图标库",
+    "category": "图标符号"
+  },
+  {
+    "title": "ATSvg",
+    "icon": "ATSvg_icon.webp",
+    "url": "https://atsvg.com",
+    "description": "免费SVG图标与插画",
+    "category": "图标符号"
+  },
+  {
+    "title": "找国旗",
+    "icon": "找国旗_icon.webp",
+    "url": "https://www.zhaoguoqi.com",
+    "description": "全球各国旗帜矢量素材",
     "category": "图标符号"
   }
 ]

@@ -199,7 +199,21 @@
     "title": "Aurora Store",
     "icon": "Aurora_Store_icon.webp",
     "url": "https://gitlab.com/AuroraOSS/AuroraStore",
-    "description": "开源Google Play客户端",
+    "description": "开源Play商店客户端",
+    "category": "安卓专区"
+  },
+  {
+    "title": "Appteka",
+    "icon": "Appteka_icon.webp",
+    "url": "https://github.com/solkin/appteka-android",
+    "description": "第三方开源应用商店",
+    "category": "安卓专区"
+  },
+  {
+    "title": "青听音乐",
+    "icon": "青听音乐_icon.webp",
+    "url": "https://github.com/kejichangqing/QingMusic",
+    "description": "无广告本地音乐播放器",
     "category": "安卓专区"
   },
   {
@@ -231,10 +245,10 @@
     "category": "安卓专区"
   },
   {
-    "title": "轻小说阅读器",
-    "icon": "轻小说阅读器_icon.webp",
-    "url": "https://github.com/dmzz-yyhyy/LightNovelReader",
-    "description": "多数据源轻小说阅读器",
+    "title": "蓝牙遥控器",
+    "icon": "蓝牙遥控器_icon.webp",
+    "url": "https://gitlab.com/Atharok/BtRemote",
+    "description": "将手机变成多媒体遥控",
     "category": "安卓专区"
   },
   {
@@ -308,13 +322,6 @@
     "category": "安卓专区"
   },
   {
-    "title": "Appteka",
-    "icon": "Appteka_icon.webp",
-    "url": "https://github.com/solkin/appteka-android",
-    "description": "第三方开源应用商店",
-    "category": "安卓专区"
-  },
-  {
     "title": "Operit AI",
     "icon": "Operit_AI_icon.webp",
     "url": "https://github.com/AAswordman/Operit",
@@ -326,13 +333,6 @@
     "icon": "WeatherMaster_icon.webp",
     "url": "https://github.com/PranshulGG/WeatherMaster",
     "description": "开源精美天气预报",
-    "category": "安卓专区"
-  },
-  {
-    "title": "蓝牙遥控器",
-    "icon": "蓝牙遥控器_icon.webp",
-    "url": "https://gitlab.com/Atharok/BtRemote",
-    "description": "将手机变成多媒体遥控",
     "category": "安卓专区"
   }
 ]

@@ -224,6 +224,13 @@
     "category": "更多站点"
   },
   {
+    "title": "Orbit GitHub",
+    "icon": "Orbit_GitHub_icon.webp",
+    "url": "https://daiyiqq.github.io/orbit-github-nav",
+    "description": "发现Star过万开源项目",
+    "category": "更多站点"
+  },
+  {
     "title": "仓库列表",
     "icon": "仓库列表_icon.webp",
     "url": "https://gitshare.luler.top",

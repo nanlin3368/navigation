@@ -28,13 +28,6 @@
     "category": "新闻资讯"
   },
   {
-    "title": "摸鱼热榜",
-    "icon": "摸鱼热榜_icon.webp",
-    "url": "https://moyuhot.com/bold",
-    "description": "",
-    "category": "新闻资讯"
-  },
-  {
     "title": "糖果梦热榜",
     "icon": "糖果梦热榜_icon.webp",
     "url": "https://tgmeng.com",
@@ -51,7 +44,7 @@
   {
     "title": "即时热点",
     "icon": "即时热点_icon.webp",
-    "url": "https://nowhots.com/mobile",
+    "url": "https://nowhots.com",
     "description": "",
     "category": "新闻资讯"
   },

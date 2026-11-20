@@ -44,7 +44,7 @@
   {
     "title": "Qwerty Learner",
     "icon": "Qwerty_Learner_icon.webp",
-    "url": "https://qwerty.kaiyi.cool/mobile",
+    "url": "https://qwerty.kaiyi.cool",
     "description": "边打字边背英语单词",
     "category": "学习教育"
   },
@@ -77,17 +77,17 @@
     "category": "学习教育"
   },
   {
-    "title": "宿舍志",
-    "icon": "宿舍志_icon.webp",
-    "url": "https://sushe.help",
-    "description": "全国大学宿舍条件查询",
-    "category": "学习教育"
-  },
-  {
     "title": "软科",
     "icon": "软科_icon.webp",
     "url": "https://www.shanghairanking.cn",
     "description": "权威大学与学科排名",
+    "category": "学习教育"
+  },
+  {
+    "title": "WeduLab",
+    "icon": "WeduLab_icon.webp",
+    "url": "https://wedulab.com",
+    "description": "理科虚拟仿真教学工具",
     "category": "学习教育"
   },
   {
@@ -165,27 +165,6 @@
     "icon": "Musicca_icon.webp",
     "url": "https://www.musicca.com/zh",
     "description": "互动式乐理与视唱练耳",
-    "category": "学习教育"
-  },
-  {
-    "title": "WeduLab",
-    "icon": "WeduLab_icon.webp",
-    "url": "https://wedulab.com",
-    "description": "理科虚拟仿真教学工具",
-    "category": "学习教育"
-  },
-  {
-    "title": "铜匠实验室",
-    "icon": "铜匠实验室_icon.webp",
-    "url": "https://lab.tongjiang.app",
-    "description": "物化生地3D实验课件",
-    "category": "学习教育"
-  },
-  {
-    "title": "知识公社",
-    "icon": "知识公社_icon.webp",
-    "url": "https://taimabenji.github.io/knowledge-commons",
-    "description": "开源知识共享学习资源",
     "category": "学习教育"
   }
 ]

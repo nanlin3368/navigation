@@ -233,7 +233,7 @@
   {
     "title": "嵩词百科",
     "icon": "嵩词百科_icon.webp",
-    "url": "https://4kjfycdzbn4fx.feishuapp.com/app/app_17bkt5mck7c/",
+    "url": "https://laokuke.github.io/vae-lyrical",
     "description": "许嵩歌词意象资料库",
     "category": "实用扩展"
   },
@@ -312,6 +312,13 @@
     "icon": "逐风拼豆_icon.webp",
     "url": "https://pd.zhufengxing.com",
     "description": "图片秒变拼豆图纸",
+    "category": "实用扩展"
+  },
+  {
+    "title": "WebIcon",
+    "icon": "WebIcon_icon.webp",
+    "url": "https://webicon.cc",
+    "description": "免费获取任意网站图标",
     "category": "实用扩展"
   }
 ]

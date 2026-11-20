@@ -9,7 +9,7 @@
   {
     "title": "拷贝漫画",
     "icon": "拷贝漫画_icon.webp",
-    "url": "https://www.2026copy.com/h5/index",
+    "url": "https://www.2026copy.com",
     "description": "海量高清漫画免费追",
     "category": "动漫次元"
   },
@@ -31,27 +31,27 @@
     "title": "Mangabz",
     "icon": "Mangabz_icon.webp",
     "url": "https://www.mangabz.com",
-    "description": "",
-    "category": "动漫次元"
-  },
-  {
-    "title": "G点漫画",
-    "icon": "G点漫画_icon.webp",
-    "url": "https://m.g-mh.org",
-    "description": "",
+    "description": "全网日本漫画阅读平台",
     "category": "动漫次元"
   },
   {
     "title": "Yymanhua",
     "icon": "Yymanhua_icon.webp",
     "url": "https://www.yymanhua.com",
-    "description": "",
+    "description": "全网日本漫画阅读平台",
+    "category": "动漫次元"
+  },
+  {
+    "title": "G点漫画",
+    "icon": "G点漫画_icon.webp",
+    "url": "https://m.g-mh.org",
+    "description": "海量优质漫画在线阅读",
     "category": "动漫次元"
   },
   {
     "title": "轻书架",
     "icon": "轻书架_icon.webp",
-    "url": "https://www.acgdmzy.com/home",
+    "url": "https://www.acgdmzy.com",
     "description": "国内知名轻小说发布地",
     "category": "动漫次元"
   },

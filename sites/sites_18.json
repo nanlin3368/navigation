@@ -147,10 +147,24 @@
     "category": "人文历史"
   },
   {
+    "title": "海棠诗社",
+    "icon": "海棠诗社_icon.webp",
+    "url": "https://haitang.app",
+    "description": "简洁清爽诗句在线阅读",
+    "category": "人文历史"
+  },
+  {
     "title": "华夏博物志",
     "icon": "华夏博物志_icon.webp",
     "url": "https://huaxia-museum-atlas.pages.dev",
     "description": "中国博物馆手卷舆图",
+    "category": "人文历史"
+  },
+  {
+    "title": "汉字吧",
+    "icon": "汉字吧_icon.webp",
+    "url": "https://www.hanzi8.com",
+    "description": "现代汉语词典在线查询",
     "category": "人文历史"
   },
   {
@@ -165,6 +179,48 @@
     "icon": "古建漫游指南_icon.webp",
     "url": "https://gujianzhu.wiki",
     "description": "古建筑历史文献与影像",
+    "category": "人文历史"
+  },
+  {
+    "title": "历代文学",
+    "icon": "历代文学_icon.webp",
+    "url": "https://www.lidaiwenxue.com",
+    "description": "古今中外历代文学辞典",
+    "category": "人文历史"
+  },
+  {
+    "title": "文学在线",
+    "icon": "文学在线_icon.webp",
+    "url": "https://wenxuecn.net",
+    "description": "古典名著与文学作品集",
+    "category": "人文历史"
+  },
+  {
+    "title": "古诗词大全",
+    "icon": "古诗词大全_icon.webp",
+    "url": "https://www.poetry.net.cn",
+    "description": "先秦至清代上万首诗词",
+    "category": "人文历史"
+  },
+  {
+    "title": "中华古诗词",
+    "icon": "中华古诗词_icon.webp",
+    "url": "https://shici.ningto.com",
+    "description": "中华古诗词在线典藏",
+    "category": "人文历史"
+  },
+  {
+    "title": "国家博物馆",
+    "icon": "国家博物馆_icon.webp",
+    "url": "https://www.chnmuseum.cn",
+    "description": "权威国博展示中华文明",
+    "category": "人文历史"
+  },
+  {
+    "title": "国家人文历史",
+    "icon": "国家人文历史_icon.webp",
+    "url": "https://www.gjrwls.com",
+    "description": "人文历史深度阅读平台",
     "category": "人文历史"
   }
 ]

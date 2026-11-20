@@ -7,31 +7,45 @@
     "category": "影视音乐"
   },
   {
-    "title": "无忧音乐网",
-    "icon": "无忧音乐网_icon.webp",
-    "url": "https://www.qeecc.com",
-    "description": "千万曲库免费下载网站",
+    "title": "Moovie 影牛",
+    "icon": "Moovie_影牛_icon.webp",
+    "url": "https://moovie.c2v2.com",
+    "description": "聚合全网影视资源搜索",
     "category": "影视音乐"
   },
   {
-    "title": "枫叶音乐盒",
-    "icon": "枫叶音乐盒_icon.webp",
-    "url": "https://mu-jie.cc/musicBox/#",
-    "description": "开源免费在线音乐播放",
+    "title": "网飞猫",
+    "icon": "网飞猫_icon.webp",
+    "url": "https://www.ncat22.com",
+    "description": "高清影片专线极速播放",
+    "category": "影视音乐"
+  },
+  {
+    "title": "ZIP0",
+    "icon": "ZIP0_icon.webp",
+    "url": "https://zip0.com",
+    "description": "在线影视聚合搜索播放",
     "category": "影视音乐"
   },
   {
     "title": "瓜子影视",
     "icon": "瓜子影视_icon.webp",
     "url": "https://ng6.app",
-    "description": "",
+    "description": "热门高清影视播放平台",
     "category": "影视音乐"
   },
   {
     "title": "Novipnoad",
     "icon": "Novipnoad_icon.webp",
     "url": "https://findno.tv",
-    "description": "",
+    "description": "海外热门剧集在线观看",
+    "category": "影视音乐"
+  },
+  {
+    "title": "无忧音乐网",
+    "icon": "无忧音乐网_icon.webp",
+    "url": "https://www.qeecc.com",
+    "description": "千万曲库免费下载网站",
     "category": "影视音乐"
   },
   {
@@ -45,56 +59,21 @@
     "title": "无损音乐下载",
     "icon": "无损音乐下载_icon.webp",
     "url": "https://flac.music.hi.cn",
-    "description": "",
-    "category": "影视音乐"
-  },
-  {
-    "title": "歌词易",
-    "icon": "歌词易_icon.webp",
-    "url": "https://geciyi.com/zh-cn",
-    "description": "拥有500+万首歌曲歌词",
-    "category": "影视音乐"
-  },
-  {
-    "title": "PPnix",
-    "icon": "PPnix_icon.webp",
-    "url": "https://www.ppnix.com/cn",
-    "description": "",
-    "category": "影视音乐"
-  },
-  {
-    "title": "一起刷",
-    "icon": "一起刷_icon.webp",
-    "url": "https://yqs11.app/pc",
-    "description": "",
-    "category": "影视音乐"
-  },
-  {
-    "title": "网飞猫",
-    "icon": "网飞猫_icon.webp",
-    "url": "https://www.ncat22.com",
-    "description": "",
+    "description": "多站合一音乐搜索",
     "category": "影视音乐"
   },
   {
     "title": "Hi歌曲音乐网",
     "icon": "Hi歌曲音乐网_icon.webp",
     "url": "https://higequ.com",
-    "description": "",
+    "description": "高品质MP3下载与试听",
     "category": "影视音乐"
   },
   {
     "title": "歌曲宝",
     "icon": "歌曲宝_icon.webp",
     "url": "https://www.gequbao.com",
-    "description": "",
-    "category": "影视音乐"
-  },
-  {
-    "title": "COCO音乐下载站",
-    "icon": "COCO音乐下载站_icon.webp",
-    "url": "https://cocodownloader.markqq.com",
-    "description": "多音源聚合搜索与播放",
+    "description": "MP3音乐免费在线试听",
     "category": "影视音乐"
   },
   {
@@ -108,7 +87,28 @@
     "title": "开开无损音乐",
     "icon": "开开无损音乐_icon.webp",
     "url": "https://www.kkws.cc",
-    "description": "mp3歌曲免费音乐下载",
+    "description": "MP3歌曲夸盘免费下载",
+    "category": "影视音乐"
+  },
+  {
+    "title": "歌词易",
+    "icon": "歌词易_icon.webp",
+    "url": "https://geciyi.com/zh-cn",
+    "description": "拥有500+万首歌曲歌词",
+    "category": "影视音乐"
+  },
+  {
+    "title": "PPnix",
+    "icon": "PPnix_icon.webp",
+    "url": "https://www.ppnix.com/cn",
+    "description": "免费观看电影与电视剧",
+    "category": "影视音乐"
+  },
+  {
+    "title": "一起刷",
+    "icon": "一起刷_icon.webp",
+    "url": "https://yqs11.app/pc",
+    "description": "高清免费影视追剧平台",
     "category": "影视音乐"
   },
   {
@@ -126,13 +126,6 @@
     "category": "影视音乐"
   },
   {
-    "title": "ZIP0",
-    "icon": "ZIP0_icon.webp",
-    "url": "https://zip0.com",
-    "description": "影视信息聚合搜索播放",
-    "category": "影视音乐"
-  },
-  {
     "title": "飞快 TV",
     "icon": "飞快_TV_icon.webp",
     "url": "https://feikuai.in",
@@ -144,13 +137,6 @@
     "icon": "简单_TV_icon.webp",
     "url": "https://jiandantv.cc",
     "description": "搜索剧名即可在线播放",
-    "category": "影视音乐"
-  },
-  {
-    "title": "Moovie 影牛",
-    "icon": "Moovie_影牛_icon.webp",
-    "url": "https://moovie.c2v2.com",
-    "description": "聚合全网影视资源搜索",
     "category": "影视音乐"
   },
   {

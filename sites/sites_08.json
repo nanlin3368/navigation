@@ -17,7 +17,7 @@
     "title": "PrintlyTool",
     "icon": "PrintlyTool_icon.webp",
     "url": "https://www.printlytool.com",
-    "description": "打印模板生成与下载",
+    "description": "可自定义打印模板",
     "category": "资源素材"
   },
   {
@@ -42,10 +42,10 @@
     "category": "资源素材"
   },
   {
-    "title": "Word 联盟",
-    "icon": "Word_联盟_icon.webp",
-    "url": "https://www.wordlm.cn/",
-    "description": "Word模板技巧资源",
+    "title": "PPT集市",
+    "icon": "PPT集市_icon.webp",
+    "url": "https://www.pptjishi.com",
+    "description": "免费可编辑PPT模板",
     "category": "资源素材"
   },
   {
@@ -87,21 +87,21 @@
     "title": "Mixkit",
     "icon": "Mixkit_icon.webp",
     "url": "https://mixkit.co",
-    "description": "免费音视频素材库",
+    "description": "免费无水印音视频素材",
     "category": "资源素材"
   },
   {
     "title": "淘声网",
     "icon": "淘声网_icon.webp",
     "url": "https://www.tosound.com",
-    "description": "免费音效声音素材",
+    "description": "国内外百万级音效资源",
     "category": "资源素材"
   },
   {
     "title": "StockTune",
     "icon": "StockTune_icon.webp",
     "url": "https://stocktune.com",
-    "description": "免费音乐素材资源",
+    "description": "各种免费歌曲音乐素材",
     "category": "资源素材"
   },
   {

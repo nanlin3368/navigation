@@ -166,5 +166,19 @@
     "url": "https://xianxie6.github.io/frontend-effects",
     "description": "46个网页高级前端动效",
     "category": "创意设计"
+  },
+  {
+    "title": "Motion Prompt",
+    "icon": "Motion_Prompt_icon.webp",
+    "url": "https://showheyohtaki.github.io/motion-prompt",
+    "description": "动态效果术语提示词库",
+    "category": "创意设计"
+  },
+  {
+    "title": "AIMRAN Library",
+    "icon": "AIMRAN_Library_icon.webp",
+    "url": "https://library.aimran.es",
+    "description": "免费动画 UI 组件库",
+    "category": "创意设计"
   }
 ]
