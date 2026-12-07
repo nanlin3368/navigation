@@ -166,5 +166,47 @@
     "url": "https://www.musicca.com/zh",
     "description": "互动式乐理与视唱练耳",
     "category": "学习教育"
+  },
+  {
+    "title": "Ohmwork",
+    "icon": "Ohmwork_icon.webp",
+    "url": "https://ohmwork.linjiejim.com",
+    "description": "电子电路概念知识讲解",
+    "category": "学习教育"
+  },
+  {
+    "title": "物理云学习实验室",
+    "icon": "物理云学习实验室_icon.webp",
+    "url": "https://lab.wuliyunxuexi.cn",
+    "description": "物理知识图形仿真动画",
+    "category": "学习教育"
+  },
+  {
+    "title": "知了实验室",
+    "icon": "知了实验室_icon.webp",
+    "url": "https://lab.raymind-blog.top",
+    "description": "物化生地3D投屏演示",
+    "category": "学习教育"
+  },
+  {
+    "title": "毛泽东思想",
+    "icon": "毛泽东思想_icon.webp",
+    "url": "https://www.newren.cc/docs",
+    "description": "《毛泽东选集》阅读",
+    "category": "学习教育"
+  },
+  {
+    "title": "知识图谱",
+    "icon": "知识图谱_icon.webp",
+    "url": "https://math.pansgo.com",
+    "description": "11个学科知识点题库",
+    "category": "学习教育"
+  },
+  {
+    "title": "历史学霸争霸赛",
+    "icon": "历史学霸争霸赛_icon.webp",
+    "url": "https://lszb.kimi.site",
+    "description": "初高中历史知识答题",
+    "category": "学习教育"
   }
 ]

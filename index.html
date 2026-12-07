@@ -53,11 +53,6 @@
         -webkit-tap-highlight-color: transparent;
       }
 
-      html.no-transition,
-      html.no-transition * {
-        transition: none !important;
-      }
-
       html,
       body,
       .main {
@@ -152,7 +147,14 @@
         }
       }
 
-      /* ── 标题与图标容器 ── */
+      /* ── 自定义鼠标指针 ── */
+      * {
+        cursor:
+          url("assets/picture/cursor.svg") 3 3,
+          default !important;
+      }
+
+      /* ── 标题与图标 ── */
       .header h1 {
         color: var(--text);
         font-weight: 600;
@@ -170,6 +172,93 @@
         flex-shrink: 0;
         display: block;
         object-fit: contain;
+      }
+
+      /* ── 分类按钮 ── */
+      .cat-btn {
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        white-space: nowrap;
+        font-weight: 600;
+        color: var(--text);
+        flex-direction: row;
+        justify-content: space-between;
+        border-radius: 8px;
+        text-align: left;
+        width: 100%;
+        box-shadow: none;
+        padding: 12px 14px;
+        font-size: 0.95rem;
+      }
+      .cat-btn:hover {
+        background: var(--bg);
+      }
+      .cat-btn.active {
+        background: var(--color);
+        color: white;
+      }
+      .cat-btn::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 50%;
+        width: 3px;
+        height: 24px;
+        margin-top: -12px;
+        border-radius: 0 3px 3px 0;
+        background: var(--color);
+        opacity: 0;
+        transform: scaleY(0.3);
+        pointer-events: none;
+      }
+      .cat-btn:not(.active):hover::before {
+        opacity: 1;
+        transform: scaleY(1);
+      }
+      .cat-label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .cat-icon {
+        width: 18px;
+        height: 18px;
+        object-fit: contain;
+        flex-shrink: 0;
+        display: block;
+      }
+      .cat-text {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .cat-count {
+        flex-shrink: 0;
+        font-weight: 500;
+        line-height: 1;
+        border-radius: 4px;
+        background: var(--count-bg);
+        color: var(--count-text);
+        min-width: 20px;
+        text-align: center;
+        display: inline-block;
+        margin-left: 6px;
+        font-size: 0.72rem;
+        padding: 4px 6.5px 4px;
+      }
+      .cat-btn.active .cat-count {
+        background: rgba(255, 255, 255, 0.25);
+        color: white;
       }
 
       /* ── 搜索区域 ── */
@@ -192,7 +281,6 @@
         border-radius: 12px;
         border: 1px solid var(--border);
         box-shadow: var(--shadow);
-        transition: border-color 0.3s ease;
         overflow: visible;
         position: relative;
       }
@@ -216,7 +304,6 @@
         font-size: 0.82rem;
         font-weight: 600;
         border-right: 1px solid var(--border);
-        transition: color 0.2s;
         user-select: none;
         border-radius: 13px 0 0 13px;
         white-space: nowrap;
@@ -288,6 +375,10 @@
           opacity 0.2s ease,
           transform 0.2s ease;
       }
+      .clear svg {
+        width: 20px;
+        height: 20px;
+      }
       .clear.visible {
         opacity: 1;
         pointer-events: auto;
@@ -298,14 +389,6 @@
       }
       .clear:active {
         transform: scale(0.88);
-      }
-      .clear svg {
-        width: 12px;
-        height: 12px;
-        stroke: #fff;
-        stroke-width: 1.5;
-        stroke-linecap: round;
-        fill: none;
       }
 
       /* ── 搜索栏提交按钮 ── */
@@ -320,7 +403,9 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        transition: all 0.25s ease;
+        transition:
+          opacity 0.25s ease,
+          transform 0.25s ease;
         background: var(--color);
         opacity: 0;
         pointer-events: none;
@@ -391,8 +476,8 @@
         box-shadow: var(--shadow);
       }
       .local-icon img {
-        width: 24px;
-        height: 24px;
+        width: 27px;
+        height: 27px;
         object-fit: contain;
         display: block;
       }
@@ -412,9 +497,7 @@
         padding: 8px 4px 8px;
         border-radius: 10px;
         cursor: pointer;
-        transition:
-          background 0.2s,
-          transform 0.15s;
+        transition: transform 0.15s;
         user-select: none;
         text-align: center;
         background: transparent;
@@ -490,7 +573,6 @@
         display: flex;
         align-items: center;
         gap: 10px;
-        transition: background 0.15s;
         border-left: 3px solid transparent;
       }
       .slist li:hover {
@@ -566,101 +648,6 @@
         flex-shrink: 0;
       }
 
-      /* ── 分类按钮 ── */
-      .cat-btn {
-        background: transparent;
-        border: none;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        position: relative;
-        overflow: hidden;
-        display: flex;
-        align-items: center;
-        white-space: nowrap;
-        font-weight: 600;
-        color: var(--text);
-        flex-direction: row;
-        justify-content: space-between;
-        border-radius: 8px;
-        gap: 0;
-        text-align: left;
-        width: 100%;
-        box-shadow: none;
-        padding: 12px 14px;
-        font-size: 0.95rem;
-      }
-      .cat-btn:hover {
-        transform: none;
-        background: var(--bg);
-      }
-      .cat-btn.active {
-        background: var(--color);
-        color: white;
-      }
-      .cat-btn::before {
-        content: "";
-        position: absolute;
-        left: 0;
-        top: 50%;
-        width: 3px;
-        height: 24px;
-        margin-top: -12px;
-        border-radius: 0 3px 3px 0;
-        background: var(--color);
-        opacity: 0;
-        transform: scaleY(0.3);
-        transition:
-          opacity 0.25s ease,
-          transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-        pointer-events: none;
-      }
-      .cat-btn:not(.active):hover::before {
-        opacity: 1;
-        transform: scaleY(1);
-      }
-      .cat-label {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        flex: 1;
-        min-width: 0;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-        word-spacing: 0;
-      }
-      .cat-icon {
-        width: 18px;
-        height: 18px;
-        object-fit: contain;
-        flex-shrink: 0;
-        display: block;
-      }
-      .cat-text {
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-      .cat-count {
-        flex-shrink: 0;
-        font-weight: 500;
-        line-height: 1;
-        border-radius: 4px;
-        background: var(--count-bg);
-        color: var(--count-text);
-        transition: all 0.3s ease;
-        min-width: 20px;
-        text-align: center;
-        display: inline-block;
-        margin-left: 6px;
-        font-size: 0.72rem;
-        padding: 4px 6.5px 4px;
-      }
-      .cat-btn.active .cat-count {
-        background: rgba(255, 255, 255, 0.25);
-        color: white;
-      }
-
       /* ── 站点卡片网格 ── */
       .grid {
         display: grid;
@@ -673,7 +660,7 @@
         padding: 24px 26px 20px;
         box-shadow: var(--shadow);
         border: 1px solid var(--border);
-        transition: all 0.3s ease;
+        transition: transform 0.3s ease;
         position: relative;
         overflow: hidden;
         cursor: pointer;
@@ -699,12 +686,18 @@
         font-weight: 600;
         color: var(--text);
         margin-bottom: 10px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
       .card-desc {
         color: var(--text-sub);
         line-height: 1.6;
         margin-bottom: 0;
         font-size: 0.95rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
       .card-icon-sk {
         width: 52px;
@@ -775,6 +768,23 @@
         color: var(--text-sub);
       }
 
+      /* ── 最近访问清空按钮 ── */
+      .recent-clear-btn {
+        margin-left: auto;
+        background: transparent;
+        border: 1px solid var(--border);
+        color: var(--text-sub);
+        padding: 4px 10px;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        cursor: pointer;
+      }
+      .recent-clear-btn:hover {
+        color: var(--color);
+        border-color: var(--color);
+      }
+
       /* ── 底部页脚 ── */
       footer {
         margin-top: 28px;
@@ -801,10 +811,11 @@
          §2  浮层与模态框组件
          ════════════════════════════════════════════════════════ */
 
-      /* ── 回到顶部按钮 ── */
-      #backToTop {
+      /* ── 双图标按钮 ── */
+      #fabTop {
         position: fixed;
         right: 42px;
+        bottom: 28px;
         width: 52px;
         height: 52px;
         border-radius: 12px;
@@ -814,51 +825,76 @@
         align-items: center;
         justify-content: center;
         z-index: 999;
-        transition:
-          opacity 0.35s ease,
-          visibility 0.35s ease,
-          transform 0.35s ease;
-        bottom: 26px;
         background: var(--panel);
         box-shadow: var(--shadow);
-        opacity: 0;
-        visibility: hidden;
-        transform: translateY(16px) scale(0.85);
-      }
-      #backToTop.visible {
         opacity: 1;
         visibility: visible;
         transform: translateY(0) scale(1);
+        transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
       }
-      #backToTop:hover {
+      #fabTop.anim-early {
+        animation-fill-mode: backwards;
+      }
+      #fabTop:hover {
         transform: translateY(-3px) scale(1.05);
       }
-      #backToTop:active {
+      #fabTop:active {
         transform: scale(0.94);
       }
-      #backToTop svg {
-        width: 22px;
-        height: 22px;
+      #fabTop:focus-visible {
+        outline: 2px solid var(--color);
+        outline-offset: 2px;
+      }
+      #fabTop svg {
+        position: absolute;
+        transition:
+          opacity 0.3s ease,
+          transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        pointer-events: none;
+      }
+      #fabTop .icon-github {
+        width: 28px;
+        height: 28px;
+        fill: var(--text);
+        stroke: none;
+        opacity: 1;
+        transform: scale(1);
+      }
+      #fabTop .icon-backToTop {
+        width: 23px;
+        height: 23px;
         stroke: var(--color);
         stroke-width: 2.5;
-        stroke-linecap: round;
-        stroke-linejoin: round;
         fill: none;
+        opacity: 0;
+        transform: scale(0.6);
+      }
+      #fabTop.scrolled .icon-github {
+        opacity: 0;
+        transform: scale(0.6);
+      }
+      #fabTop.scrolled .icon-backToTop {
+        opacity: 1;
+        transform: scale(1);
       }
 
       /* ── 功能菜单按钮组 ── */
       #settingsFabGroup {
         position: fixed;
         right: 42px;
-        bottom: 95px;
+        bottom: 98px;
         z-index: 999;
         display: flex;
         flex-direction: row;
         align-items: center;
         gap: 12px;
+        pointer-events: none;
+      }
+      #settingsFabGroup.expanded {
+        pointer-events: auto;
       }
 
-      /* ── 功能菜单主按钮 ── */
+      /* ── 菜单按钮 ── */
       #settingsFab {
         width: 52px;
         height: 52px;
@@ -873,6 +909,12 @@
         box-shadow: var(--shadow);
         transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
         flex-shrink: 0;
+        pointer-events: auto;
+      }
+      #settingsFab svg {
+        width: 26px;
+        height: 26px;
+        pointer-events: none;
       }
       #settingsFab:hover {
         transform: translateY(-3px) scale(1.05);
@@ -881,7 +923,6 @@
         transform: scale(0.94);
       }
       #settingsFab.open {
-        background: var(--panel);
         color: var(--color);
         transform: rotate(45deg);
       }
@@ -889,7 +930,7 @@
         transform: rotate(45deg) translateY(-3px) scale(1.05);
       }
 
-      /* ── 浮动子按钮 ── */
+      /* ── 子按钮 ── */
       .fab {
         width: 52px;
         height: 52px;
@@ -919,7 +960,7 @@
         pointer-events: none;
       }
 
-      /* ── 浮动子按钮展开状态与配色 ── */
+      /* ── 子按钮展开状态与配色 ── */
       #settingsFabGroup.expanded .fab {
         opacity: 1;
         visibility: visible;
@@ -953,7 +994,7 @@
       }
 
       /* ── 提示框 ── */
-      #backToTop::after,
+      #fabTop::after,
       #settingsFab::after,
       .fab::after {
         content: attr(data-tooltip);
@@ -967,11 +1008,8 @@
         pointer-events: none;
         opacity: 0;
         visibility: hidden;
-        transition:
-          opacity 0.2s ease,
-          visibility 0.2s ease;
       }
-      #backToTop::before,
+      #fabTop::before,
       #settingsFab::before,
       .fab::before {
         content: "";
@@ -979,31 +1017,28 @@
         pointer-events: none;
         opacity: 0;
         visibility: hidden;
-        transition:
-          opacity 0.2s ease,
-          visibility 0.2s ease;
       }
 
       /* ── 左侧弹出 ── */
-      #backToTop::after,
+      #fabTop::after,
       #settingsFab::after {
-        right: calc(100% + 14px);
+        right: calc(100% + 12px);
         top: 50%;
         transform: translateY(-50%);
       }
-      #backToTop::before,
+      #fabTop::before,
       #settingsFab::before {
         right: calc(100% + 6px);
         top: 50%;
         transform: translateY(-50%);
-        border-top: 6px solid transparent;
-        border-bottom: 6px solid transparent;
-        border-left: 6px solid var(--tip-bg);
+        border-top: 7px solid transparent;
+        border-bottom: 7px solid transparent;
+        border-left: 7px solid var(--tip-bg);
       }
 
       /* ── 上方弹出 ── */
       .fab::after {
-        bottom: calc(100% + 14px);
+        bottom: calc(100% + 12px);
         left: 50%;
         transform: translateX(-50%);
       }
@@ -1011,9 +1046,9 @@
         bottom: calc(100% + 6px);
         left: 50%;
         transform: translateX(-50%);
-        border-left: 6px solid transparent;
-        border-right: 6px solid transparent;
-        border-top: 6px solid var(--tip-bg);
+        border-left: 7px solid transparent;
+        border-right: 7px solid transparent;
+        border-top: 7px solid var(--tip-bg);
       }
 
       #settingsFabGroup.expanded #settingsFab::after,
@@ -1022,8 +1057,8 @@
         visibility: hidden;
       }
 
-      #backToTop:hover::after,
-      #backToTop:hover::before,
+      #fabTop:hover::after,
+      #fabTop:hover::before,
       #settingsFab:hover::after,
       #settingsFab:hover::before,
       #settingsFabGroup.expanded button:hover::after,
@@ -1032,7 +1067,7 @@
         visibility: visible;
       }
 
-      /* ── 模态框打开时锁定背景滚动 ── */
+      /* ── 锁定背景滚动 ── */
       html.modal-open {
         overflow: hidden;
         height: 100%;
@@ -1092,8 +1127,8 @@
         position: absolute;
         top: 14px;
         right: 16px;
-        width: 32px;
-        height: 32px;
+        width: 34px;
+        height: 34px;
         border-radius: 50%;
         border: 1px solid var(--border);
         cursor: pointer;
@@ -1102,9 +1137,12 @@
         justify-content: center;
         background: var(--panel);
         color: var(--text-sub);
-        font-size: 16px;
         box-shadow: var(--shadow);
         transition: transform 0.15s;
+      }
+      .close svg {
+        width: 22px;
+        height: 22px;
       }
       .close:hover {
         transform: scale(1.1);
@@ -1158,7 +1196,6 @@
         color: var(--text);
         font-size: 0.95rem;
         outline: none;
-        transition: border-color 0.2s;
       }
       .toolbox-input::placeholder {
         color: var(--text-sub);
@@ -1186,14 +1223,16 @@
         justify-content: center;
         background: var(--color);
         color: #fff;
-        font-size: 13px;
-        line-height: 1;
         opacity: 0;
         pointer-events: none;
         transform: scale(0.6);
         transition:
           opacity 0.2s ease,
           transform 0.2s ease;
+      }
+      .toolbox-clear svg {
+        width: 20px;
+        height: 20px;
       }
       .toolbox-clear.visible {
         opacity: 1;
@@ -1253,9 +1292,7 @@
         box-shadow: var(--shadow);
         cursor: pointer;
         text-decoration: none;
-        transition:
-          box-shadow 0.2s,
-          transform 0.15s;
+        transition: transform 0.15s;
         -webkit-tap-highlight-color: transparent;
         min-width: 0;
       }
@@ -1447,7 +1484,6 @@
 
       @media (min-width: 1024px) {
         body {
-          align-items: stretch;
           overflow: hidden;
         }
         .layout {
@@ -1487,8 +1523,6 @@
           overflow-y: auto;
           overflow-x: hidden;
         }
-        .sidebar .cats,
-        .sidebar .mobile-cats,
         .nav .cats,
         .nav .mobile-cats {
           display: flex;
@@ -1638,11 +1672,10 @@
           background: var(--panel);
           color: var(--text);
           box-shadow: var(--shadow);
-          transition:
-            box-shadow 0.2s,
-            border-color 0.2s,
-            color 0.2s,
-            transform 0.15s;
+        }
+        .menu-btn svg {
+          width: 26px;
+          height: 26px;
         }
 
         /* ── 左侧抽屉 ── */
@@ -1800,8 +1833,8 @@
           font-size: 0.85rem;
         }
 
-        /* ── 浮动按钮 ── */
-        #backToTop {
+        /* ── 浮层按钮 ── */
+        #fabTop {
           right: 22px;
           bottom: 24px;
           width: 48px;
@@ -1831,7 +1864,7 @@
           justify-content: stretch;
         }
 
-        /* ── 底部面板 ── */
+        /* ── 底部抽屉 ── */
         #toolboxModal .panel,
         #disclaimerModal .panel,
         #sponsorModal .panel {
@@ -1853,9 +1886,9 @@
           width: 40px;
           height: 4px;
           border-radius: 2px;
-          background: var(--border);
+          background: var(--text-sub);
           margin: 0 auto 14px;
-          opacity: 0.45;
+          opacity: 1;
         }
 
         /* ── 展开时归位 ── */
@@ -1866,8 +1899,8 @@
         }
 
         /* ── 隐藏提示框 ── */
-        #backToTop::after,
-        #backToTop::before,
+        #fabTop::after,
+        #fabTop::before,
         #settingsFab::after,
         #settingsFab::before,
         .fab::after,
@@ -2413,25 +2446,22 @@
         </button>
       </div>
 
-      <!-- ══════════════════════════════════════════
-           右侧主内容区（桌面端与移动端共用）
-           ══════════════════════════════════════════ -->
       <main class="main">
         <div class="search-wrap anim-early">
-          <!-- 汉堡按钮（仅移动端显示） -->
+          <!-- 汉堡图标 -->
           <button class="menu-btn" id="mobileMenuBtn" aria-label="打开抽屉">
             <svg
+              xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 24 24"
-              width="20"
-              height="20"
-              stroke="currentColor"
-              stroke-width="2.5"
+              width="24"
+              height="24"
               fill="none"
+              stroke="currentColor"
+              stroke-width="2"
               stroke-linecap="round"
+              stroke-linejoin="round"
             >
-              <line x1="3" y1="6" x2="21" y2="6" />
-              <line x1="3" y1="12" x2="21" y2="12" />
-              <line x1="3" y1="18" x2="21" y2="18" />
+              <path d="M16 12H4m10 7H4M20 5H4" />
             </svg>
           </button>
 
@@ -2453,16 +2483,24 @@
                 id="searchBox"
                 placeholder="站内搜索..."
               />
-              <button class="clear" id="searchClear" aria-label="清除搜索">
-                <svg viewBox="0 0 14 14">
-                  <line x1="2" y1="2" x2="12" y2="12" />
-                  <line x1="12" y1="2" x2="2" y2="12" />
-                </svg>
-              </button>
+              <button
+                class="clear"
+                id="searchClear"
+                aria-label="清除搜索"
+              ></button>
               <button class="submit" id="searchSubmit" aria-label="搜索">
-                <svg viewBox="0 0 24 24">
-                  <circle cx="11" cy="11" r="8" />
-                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M16.658 16.658 21 21m-2-10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                  />
                 </svg>
               </button>
             </div>
@@ -2507,15 +2545,34 @@
       </main>
     </div>
 
-    <!-- 回到顶部按钮 -->
-    <button id="backToTop" data-tooltip="回到顶部" aria-label="回到顶部">
-      <svg viewBox="0 0 24 24">
+    <!-- 双图标 -->
+    <button
+      id="fabTop"
+      class="anim-early"
+      data-tooltip="项目地址"
+      aria-label="项目地址"
+    >
+      <svg
+        class="icon-github"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
         <path
-          d="M12 19V5M5 12l7-7 7 7"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          fill="none"
+          d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5c.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34c-.46-1.16-1.11-1.47-1.11-1.47c-.91-.62.07-.6.07-.6c1 .07 1.53 1.03 1.53 1.03c.87 1.52 2.34 1.07 2.91.83c.09-.65.35-1.09.63-1.34c-2.22-.25-4.55-1.11-4.55-4.92c0-1.11.38-2 1.03-2.71c-.1-.25-.45-1.29.1-2.64c0 0 .84-.27 2.75 1.02c.79-.22 1.65-.33 2.5-.33s1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02c.55 1.35.2 2.39.1 2.64c.65.71 1.03 1.6 1.03 2.71c0 3.82-2.34 4.66-4.57 4.91c.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2"
         />
+      </svg>
+      <svg
+        class="icon-backToTop"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="m19 14.5-7-7-7 7m7-7v14M4 4h16" />
       </svg>
     </button>
 
@@ -2583,16 +2640,19 @@
       </button>
       <button id="settingsFab" data-tooltip="菜单" aria-label="菜单">
         <svg
+          class="icon-top"
+          xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 24 24"
-          width="22"
-          height="22"
-          stroke="currentColor"
-          stroke-width="2.5"
-          stroke-linecap="round"
           fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
         >
-          <line x1="12" y1="5" x2="12" y2="19" />
-          <line x1="5" y1="12" x2="19" y2="12" />
+          <path
+            d="M4 14h6v6H4zM14 4h6v6h-6zm6.5 13a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0M7 3l4 4-4 4-4-4z"
+          />
         </svg>
       </button>
     </div>
@@ -2606,7 +2666,7 @@
       aria-label="简单工具"
     >
       <div class="panel">
-        <button class="close" id="toolboxClose" aria-label="关闭">✕</button>
+        <button class="close" id="toolboxClose" aria-label="关闭"></button>
         <p class="panel-title with-mb">
           <img
             src="assets/svgicons/simple-tools.svg"
@@ -2632,9 +2692,7 @@
               class="toolbox-clear"
               id="toolboxSearchClear"
               aria-label="清除搜索"
-            >
-              ✕
-            </button>
+            ></button>
           </div>
         </div>
         <div class="toolbox-list" id="toolboxList"></div>
@@ -2650,7 +2708,7 @@
       aria-label="关于本站"
     >
       <div class="panel">
-        <button class="close" id="disclaimerClose" aria-label="关闭">✕</button>
+        <button class="close" id="disclaimerClose" aria-label="关闭"></button>
         <p class="panel-title with-mb">
           <img
             src="assets/svgicons/about.svg"
@@ -2731,7 +2789,7 @@
       aria-label="赞赏支持"
     >
       <div class="panel">
-        <button class="close" id="sponsorClose" aria-label="关闭">✕</button>
+        <button class="close" id="sponsorClose" aria-label="关闭"></button>
         <p class="panel-title with-mb">
           <img
             src="assets/svgicons/coffee.svg"
@@ -2876,6 +2934,14 @@
         return { open, back, isOpen };
       })();
 
+      // ── 叉号图标注入 ──
+      const CLOSE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7 10 10m0-10L7 17"/></svg>`;
+      document
+        .querySelectorAll(".clear, .close, .toolbox-clear")
+        .forEach((el) => {
+          el.innerHTML = CLOSE_SVG;
+        });
+
       /* ════════════════════════════════════════════════════════
          §A  搜索栏交互：引擎切换、全网搜索与联想词
          ════════════════════════════════════════════════════════ */
@@ -2933,7 +2999,7 @@
         searchClear.classList.remove("visible");
       }
 
-      // ── 搜索栏清除按钮 ──
+      // ── 搜索栏清除按钮处理 ──
       searchClear.addEventListener("click", () => {
         if (currentEngine !== "local") {
           clearSearchAndSuggestions();
@@ -2949,7 +3015,7 @@
 
       // ── 搜索引擎切换按钮显示状态 ──
       function setTriggerLocal() {
-        triggerIcon.innerHTML = `<svg viewBox="0 0 24 24" width="26" height="26" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`;
+        triggerIcon.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.658 16.658 21 21m-2-10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg>`;
         searchBox.placeholder = "站内搜索...";
       }
 
@@ -3358,6 +3424,63 @@
       let _lazyOffset = 0;
       let _lazyObserver = null;
 
+      const RECENT_KEY = "xingyuan-recent";
+      const MAX_RECENT = 10;
+
+      let _recentCache = null;
+
+      const getRecent = () => {
+        if (!_recentCache) {
+          _recentCache = JSON.parse(localStorage.getItem(RECENT_KEY)) || [];
+        }
+        return _recentCache;
+      };
+
+      const saveRecent = (site) => {
+        let recent = getRecent().filter((s) => s.url !== site.url);
+        recent.unshift({
+          title: site.title,
+          url: site.url,
+          icon: site.icon,
+          description: site.description,
+        });
+        if (recent.length > MAX_RECENT) recent = recent.slice(0, MAX_RECENT);
+        _recentCache = recent;
+        localStorage.setItem(RECENT_KEY, JSON.stringify(recent));
+      };
+
+      // ── 静默同步一次最近访问 ──
+      function syncRecentCache() {
+        let recent = getRecent();
+        if (!recent.length) return;
+
+        let changed = false;
+        const latestMap = new Map(allSites.map((s) => [s.url, s]));
+
+        recent = recent.map((item) => {
+          const latest = latestMap.get(item.url);
+          if (
+            latest &&
+            (latest.description !== item.description ||
+              latest.title !== item.title)
+          ) {
+            changed = true;
+            return {
+              title: latest.title,
+              url: latest.url,
+              icon: latest.icon,
+              description: latest.description,
+            };
+          }
+          return item;
+        });
+
+        if (changed) {
+          _recentCache = recent;
+          localStorage.setItem(RECENT_KEY, JSON.stringify(recent));
+        }
+      }
+
       // ── 获取分类图标与名称 ──
       function getCategoryMeta(catId) {
         const btn = document.querySelector(`.cat-btn[data-id="${catId}"]`);
@@ -3380,12 +3503,13 @@
           : `<span class="card-icon-sk"></span>`;
 
         card.innerHTML = `
-      ${iconHtml}
-      <h3 class="card-title">${site.title || ""}</h3>
-      <p class="card-desc">${site.description || ""}</p>
-    `;
+          ${iconHtml}
+          <h3 class="card-title">${site.title || ""}</h3>
+          <p class="card-desc">${site.description || ""}</p>
+        `;
 
         card.addEventListener("click", function () {
+          saveRecent(site);
           const url = `go.html?url=${encodeURIComponent(site.url)}`;
           window.open(url, "_blank", "noopener,noreferrer");
         });
@@ -3400,14 +3524,43 @@
 
         const meta = getCategoryMeta(catId);
         header.innerHTML = `
-      <div class="section-icon">
-        <img src="${meta.icon}" alt="" onerror="this.style.display='none'" />
-      </div>
-      <div class="section-info">
-        <div class="section-name">${meta.name}</div>
-        <div class="section-desc">${meta.desc}</div>
-      </div>
-    `;
+          <div class="section-icon">
+            <img src="${meta.icon}" alt="" onerror="this.style.display='none'" />
+          </div>
+          <div class="section-info">
+            <div class="section-name">${meta.name}</div>
+            <div class="section-desc">${meta.desc}</div>
+          </div>
+        `;
+
+        return header;
+      }
+
+      // ── 创建最近访问标题节点 ──
+      function buildRecentHeader() {
+        const header = document.createElement("div");
+        header.className = "section-header";
+        header.style.gridColumn = "1 / -1";
+
+        header.innerHTML = `
+          <div class="section-icon">
+            <img src="assets/svgicons/recently.svg" alt="" onerror="this.style.display='none'" />
+          </div>
+          <div class="section-info">
+            <div class="section-name">最近访问</div>
+            <div class="section-desc">历史访问记录与常去站点</div>
+          </div>
+          <button class="recent-clear-btn" id="recentClearBtn">清空</button>
+        `;
+
+        header
+          .querySelector("#recentClearBtn")
+          .addEventListener("click", (e) => {
+            e.stopPropagation();
+            _recentCache = [];
+            localStorage.removeItem(RECENT_KEY);
+            renderCurrentCategory();
+          });
 
         return header;
       }
@@ -3439,13 +3592,24 @@
           );
         });
 
-        if (filtered.length === 0) {
+        let structuredList = [];
+
+        if (currentCatId === "0" && !term) {
+          const recent = getRecent();
+          if (recent.length > 0) {
+            structuredList.push({ type: "recent-header" });
+            recent.forEach((item) => {
+              structuredList.push({ type: "card", data: item });
+            });
+          }
+        }
+
+        if (filtered.length === 0 && structuredList.length === 0) {
           grid.innerHTML = `<p style="color:var(--text-sub);text-align:center;padding:40px;grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:6px"><img class="empty-icon" src="assets/svgicons/empty-site.svg" alt="" onerror="this.style.display='none'" /> 暂无内容</p>`;
           return;
         }
 
         let isGroupMode = currentCatId === "0" || term.length > 0;
-        let structuredList = [];
 
         if (isGroupMode) {
           const sorted = [...filtered].sort((a, b) =>
@@ -3500,7 +3664,9 @@
 
         chunk.forEach((item) => {
           let node;
-          if (item.type === "header") {
+          if (item.type === "recent-header") {
+            node = buildRecentHeader();
+          } else if (item.type === "header") {
             node = buildGroupHeader(item.id);
             node.style.gridColumn = "1 / -1";
           } else {
@@ -3578,6 +3744,9 @@
             .map((b) => loadCategory(b.dataset.id));
 
           await Promise.all(tasks);
+
+          syncRecentCache();
+
           renderCards(allSites, term);
         } else {
           await loadCategory(catId);
@@ -3615,13 +3784,52 @@
       }
 
       /* ════════════════════════════════════════════════════════
-         §C  浮动元素：回到顶部、滚动反馈、功能菜单
+         §C  浮层元素：双图标切换、滚动反馈、功能菜单
          ════════════════════════════════════════════════════════ */
 
-      // ── 回到顶部按钮 ──
-      const backToTopBtn = document.getElementById("backToTop");
+      // ── 默认=项目地址，滚动后=回到顶部 ──
+      const fabTopBtn = document.getElementById("fabTop");
       const SCROLL_THRESHOLD = 300;
       const mainContentEl = document.querySelector(".main");
+      const GITHUB_URL = "https://github.com/nanlin3368/navigation/";
+
+      function syncTopButton() {
+        const st =
+          window.innerWidth >= DESKTOP_BP
+            ? mainContentEl.scrollTop
+            : window.scrollY;
+        const scrolled = st > SCROLL_THRESHOLD;
+
+        fabTopBtn.classList.toggle("scrolled", scrolled);
+        fabTopBtn.dataset.tooltip = scrolled ? "回到顶部" : "项目地址";
+        fabTopBtn.setAttribute(
+          "aria-label",
+          scrolled ? "回到顶部" : "项目地址",
+        );
+      }
+
+      fabTopBtn.addEventListener("animationend", function handler(e) {
+        if (e.target !== fabTopBtn) return;
+
+        fabTopBtn.classList.remove("anim-early");
+        syncTopButton();
+        fabTopBtn.removeEventListener("animationend", handler);
+      });
+
+      fabTopBtn.addEventListener("click", function () {
+        if (!fabTopBtn.classList.contains("scrolled")) {
+          window.open(GITHUB_URL, "_blank", "noopener,noreferrer");
+        } else {
+          if (window.innerWidth >= DESKTOP_BP) {
+            mainContentEl.scrollTo({ top: 0, behavior: "smooth" });
+          } else {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        }
+      });
+
+      syncTopButton();
+      window.addEventListener("resize", syncTopButton);
 
       // ── 滚动时关闭浮层 ──
       function closeFloatingPanels() {
@@ -3640,7 +3848,7 @@
           if (window.innerWidth < DESKTOP_BP) return;
 
           const st = mainContentEl.scrollTop;
-          backToTopBtn.classList.toggle("visible", st > SCROLL_THRESHOLD);
+          syncTopButton();
           closeFloatingPanels();
 
           if (currentEngine !== "local") clearSearchAndSuggestions();
@@ -3655,21 +3863,13 @@
           if (window.innerWidth >= DESKTOP_BP) return;
 
           const st = window.scrollY;
-          backToTopBtn.classList.toggle("visible", st > SCROLL_THRESHOLD);
+          syncTopButton();
           closeFloatingPanels();
 
           if (currentEngine !== "local") clearSearchAndSuggestions();
         },
         { passive: true },
       );
-
-      backToTopBtn.addEventListener("click", function () {
-        if (window.innerWidth >= DESKTOP_BP) {
-          mainContentEl.scrollTo({ top: 0, behavior: "smooth" });
-        } else {
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        }
-      });
 
       // ── 功能菜单展开与收起 ──
       const settingsFabBtn = document.getElementById("settingsFab");
@@ -3743,6 +3943,7 @@
         function open() {
           const panelEl = modal.querySelector(".panel");
           if (panelEl) {
+            panelEl.scrollTop = 0;
             panelEl.style.transition = "none";
             panelEl.style.transform = "";
             void panelEl.offsetHeight;
@@ -3772,44 +3973,64 @@
         return { open };
       }
 
-      // ── 底部面板拖拽手势处理 ──
+      // ── 底部抽屉拖拽手势处理 ──
       (function initBottomSheetDrag() {
         const HANDLE_ZONE = 46;
-        const CLOSE_DISTANCE = 80;
-        const CLOSE_VELOCITY = 0.5;
+        const CLOSE_DISTANCE = 200;
+        const CLOSE_VELOCITY = 1.0;
         const REBOUND_MS = 300;
+        const OVERLAY_MS = 350;
 
-        function attach(panel, isOpen, close) {
+        function attach(modal, isOpen, close) {
+          const panel = modal?.querySelector(".panel");
           if (!panel) return;
+
+          modal.style.transition =
+            "opacity 0.35s cubic-bezier(0.4,0,0.2,1), " +
+            "visibility 0.35s cubic-bezier(0.4,0,0.2,1), " +
+            `background-color ${OVERLAY_MS}ms ease`;
 
           let tracking = false;
           let dragging = false;
           let startY = 0;
           let startTime = 0;
           let deltaY = 0;
-          let settleTimer = null;
+          let timer = null;
 
-          function clearSettleTimer() {
-            if (settleTimer) {
-              clearTimeout(settleTimer);
-              settleTimer = null;
+          const clearTimer = () => {
+            if (timer) {
+              clearTimeout(timer);
+              timer = null;
             }
+          };
+
+          const setOverlay = (hidden) => {
+            modal.style.backgroundColor = hidden ? "rgba(0,0,0,0)" : "";
+          };
+
+          function snapBack() {
+            clearTimer();
+            panel.style.transition = `transform ${REBOUND_MS}ms cubic-bezier(0.34,1.3,0.64,1)`;
+            panel.style.transform = "";
+            setOverlay(false);
+            timer = setTimeout(() => {
+              timer = null;
+              panel.style.transition = "";
+            }, REBOUND_MS + 20);
           }
 
           function onStart(e) {
-            if (window.innerWidth >= DESKTOP_BP) return;
-            if (!isOpen()) return;
+            if (window.innerWidth >= DESKTOP_BP || !isOpen()) return;
             if (e.touches.length !== 1) return;
-            if (e.target.closest && e.target.closest("button, a, input"))
-              return;
+            if (e.target.closest?.("button, a, input")) return;
             if (panel.scrollTop > 0) return;
 
             const touch = e.touches[0];
-            const rect = panel.getBoundingClientRect();
-            if (touch.clientY - rect.top > HANDLE_ZONE) return;
+            if (touch.clientY - panel.getBoundingClientRect().top > HANDLE_ZONE)
+              return;
 
-            clearSettleTimer();
-
+            clearTimer();
+            setOverlay(false);
             tracking = true;
             dragging = false;
             startY = touch.clientY;
@@ -3822,56 +4043,63 @@
 
             if (e.touches.length !== 1) {
               tracking = false;
+              if (dragging) {
+                dragging = false;
+                snapBack();
+              } else {
+                setOverlay(false);
+              }
               return;
             }
 
             deltaY = e.touches[0].clientY - startY;
 
             if (!dragging) {
-              if (deltaY < -6) {
+              if (deltaY < 0) {
                 tracking = false;
+                setOverlay(false);
                 return;
               }
               if (deltaY < 6) return;
-
               dragging = true;
               panel.style.transition = "none";
             }
 
             if (deltaY < 0) deltaY = 0;
-            if (e.cancelable) e.preventDefault();
 
+            if (e.cancelable) e.preventDefault();
             panel.style.transform = `translateY(${deltaY}px)`;
+            setOverlay(deltaY >= CLOSE_DISTANCE);
           }
 
           function onEnd() {
             if (!tracking) return;
-
             tracking = false;
             if (!dragging) return;
-
             dragging = false;
 
-            const elapsed = Math.max(1, performance.now() - startTime);
-            const velocity = deltaY / elapsed;
+            const velocity =
+              deltaY / Math.max(1, performance.now() - startTime);
             const shouldClose =
               deltaY > CLOSE_DISTANCE || velocity > CLOSE_VELOCITY;
-
-            clearSettleTimer();
+            clearTimer();
 
             if (shouldClose) {
+              setOverlay(true);
               panel.style.transition =
-                "transform 0.26s cubic-bezier(0.4, 0, 0.2, 1)";
+                "transform 0.26s cubic-bezier(0.4,0,0.2,1)";
               panel.style.transform = "translateY(100%)";
               close();
+              timer = setTimeout(
+                () => {
+                  timer = null;
+                  panel.style.transition = "";
+                  setOverlay(false);
+                },
+                Math.max(400, OVERLAY_MS + 80),
+              );
             } else {
-              panel.style.transition = `transform ${REBOUND_MS}ms cubic-bezier(0.34, 1.3, 0.64, 1)`;
-              panel.style.transform = "";
-
-              settleTimer = setTimeout(() => {
-                settleTimer = null;
-                panel.style.transition = "";
-              }, REBOUND_MS + 20);
+              snapBack();
             }
 
             deltaY = 0;
@@ -3888,7 +4116,7 @@
           if (!modal) return;
 
           attach(
-            modal.querySelector(".panel"),
+            modal,
             () => modal.classList.contains("open"),
             () => {
               if (LayerManager.isOpen(id)) LayerManager.back();
@@ -4011,9 +4239,6 @@
       const DARK_KEY = "xingyuan-dark-mode";
 
       function applyTheme(isDark) {
-        const root = document.documentElement;
-        root.classList.add("no-transition");
-
         document.body.classList.toggle("dark", isDark);
 
         const iconFile = isDark ? "sun.svg" : "moon.svg";
@@ -4025,9 +4250,6 @@
         themeToggleBtn.dataset.tooltip = isDark
           ? "切换浅色模式"
           : "切换深色模式";
-
-        void root.offsetHeight;
-        root.classList.remove("no-transition");
       }
 
       applyTheme(localStorage.getItem(DARK_KEY) === "true");
@@ -4036,6 +4258,9 @@
         const isDark = !document.body.classList.contains("dark");
         applyTheme(isDark);
         localStorage.setItem(DARK_KEY, isDark ? "true" : "false");
+
+        settingsFabGroup.classList.remove("expanded");
+        settingsFabBtn.classList.remove("open");
       });
 
       /* ════════════════════════════════════════════════════════
@@ -4049,7 +4274,6 @@
       function syncCategoriesPlacement() {
         if (window.innerWidth >= DESKTOP_BP) {
           if (sidebarNav && categoriesEl.parentNode !== sidebarNav) {
-            categoriesEl.classList.add("mobile-cats");
             sidebarNav.appendChild(categoriesEl);
           }
         } else {
@@ -4073,8 +4297,6 @@
         mobileDrawer.classList.remove("open");
         mobileDrawerOverlay.classList.remove("open");
         unlockScroll();
-
-        if (mobileMenuBtn) mobileMenuBtn.classList.remove("open");
       }
 
       function openDrawer() {
@@ -4087,8 +4309,6 @@
         mobileDrawer.classList.add("open");
         mobileDrawerOverlay.classList.add("open");
         lockScroll();
-
-        if (mobileMenuBtn) mobileMenuBtn.classList.add("open");
       }
 
       if (mobileMenuBtn) mobileMenuBtn.addEventListener("click", openDrawer);
@@ -4142,9 +4362,7 @@
             a.rel = "noopener noreferrer";
             a.innerHTML = `<span class="item-name">${tool.name}</span>
                <span class="item-arrow">
-                 <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                   <polyline points="9 18 15 12 9 6"></polyline>
-                 </svg>
+                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10 17 5-5-5-5"/></svg>
                </span>`;
             list.appendChild(a);
           });
@@ -4169,9 +4387,7 @@
             a.rel = "noopener noreferrer";
             a.innerHTML = `<span class="item-name">${tool.name}</span>
                <span class="item-arrow">
-                 <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                   <polyline points="9 18 15 12 9 6"></polyline>
-                 </svg>
+                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10 17 5-5-5-5"/></svg>
                </span>`;
             list.appendChild(a);
           });

@@ -1,5 +1,19 @@
 [
   {
+    "title": "Motion Library",
+    "icon": "Motion_Library_icon.webp",
+    "url": "https://kittenjam-motion-library.vercel.app",
+    "description": "高级 UI 动态效果预览",
+    "category": "创意设计"
+  },
+  {
+    "title": "UI Moments",
+    "icon": "UI_Moments_icon.webp",
+    "url": "https://guanmo-ai.github.io/ui-moments",
+    "description": "界面交互与动效图鉴",
+    "category": "创意设计"
+  },
+  {
     "title": "Uiverse",
     "icon": "Uiverse_icon.webp",
     "url": "https://uiverse.io",
@@ -42,17 +56,17 @@
     "category": "创意设计"
   },
   {
-    "title": "VibePrompt",
-    "icon": "VibePrompt_icon.webp",
-    "url": "https://vibeprompts.dev",
-    "description": "UI布局提示和代码复制",
-    "category": "创意设计"
-  },
-  {
     "title": "UI Notes",
     "icon": "UI_Notes_icon.webp",
     "url": "https://uinotes.com",
     "description": "优秀应用完整 UI 截图",
+    "category": "创意设计"
+  },
+  {
+    "title": "Stringers",
+    "icon": "Stringers_icon.webp",
+    "url": "https://stringers.io/styles",
+    "description": "301套高颜值 App 界面",
     "category": "创意设计"
   },
   {
@@ -150,7 +164,7 @@
     "title": "Lucian UX/UI Prompt",
     "icon": "Lucian_UX_UI_Prompt_icon.webp",
     "url": "https://lucianlabs.dev/uxui-prompt",
-    "description": "200个精致动态 UI 元件",
+    "description": "480个精致动态 UI 元件",
     "category": "创意设计"
   },
   {
@@ -179,6 +193,27 @@
     "icon": "AIMRAN_Library_icon.webp",
     "url": "https://library.aimran.es",
     "description": "免费动画 UI 组件库",
+    "category": "创意设计"
+  },
+  {
+    "title": "ShowMotion",
+    "icon": "ShowMotion_icon.webp",
+    "url": "https://showmotion.bohehub.com/zh-hans",
+    "description": "网页动效演示与提示词",
+    "category": "创意设计"
+  },
+  {
+    "title": "VibePrompt",
+    "icon": "VibePrompt_icon.webp",
+    "url": "https://vibeprompts.dev",
+    "description": "UI布局提示和代码复制",
+    "category": "创意设计"
+  },
+  {
+    "title": "ScreenBench",
+    "icon": "ScreenBench_icon.webp",
+    "url": "https://screenbench.dev",
+    "description": "42套多屏 UI 设计系统",
     "category": "创意设计"
   }
 ]

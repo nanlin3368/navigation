@@ -35,10 +35,10 @@
     "category": "影视音乐"
   },
   {
-    "title": "Novipnoad",
-    "icon": "Novipnoad_icon.webp",
-    "url": "https://findno.tv",
-    "description": "海外热门剧集在线观看",
+    "title": "ZRF.ME 聚合直播",
+    "icon": "ZRF_ME_聚合直播_icon.webp",
+    "url": "https://live.zrfme.com",
+    "description": "聚合多家主流平台直播",
     "category": "影视音乐"
   },
   {
@@ -147,6 +147,13 @@
     "category": "影视音乐"
   },
   {
+    "title": "Novipnoad",
+    "icon": "Novipnoad_icon.webp",
+    "url": "https://findno.tv",
+    "description": "海外热门剧集在线观看",
+    "category": "影视音乐"
+  },
+  {
     "title": "瓣影寻踪",
     "icon": "瓣影寻踪_icon.webp",
     "url": "https://douban-scout.kfstorm.com",
@@ -158,6 +165,13 @@
     "icon": "SeedHub_icon.webp",
     "url": "https://sidhub.cc",
     "description": "影视动漫分享与下载",
+    "category": "影视音乐"
+  },
+  {
+    "title": "明明音乐",
+    "icon": "明明音乐_icon.webp",
+    "url": "https://music.lzmhhh.com",
+    "description": "轻量免登录免费音乐站",
     "category": "影视音乐"
   }
 ]

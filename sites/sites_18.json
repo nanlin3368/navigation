@@ -42,8 +42,8 @@
     "category": "人文历史"
   },
   {
-    "title": "文籍典册",
-    "icon": "文籍典册_icon.webp",
+    "title": "研辞问典",
+    "icon": "研辞问典_icon.webp",
     "url": "https://wendian.dicomp.net",
     "description": "中华古籍诗词文献典册",
     "category": "人文历史"
@@ -221,6 +221,13 @@
     "icon": "国家人文历史_icon.webp",
     "url": "https://www.gjrwls.com",
     "description": "人文历史深度阅读平台",
+    "category": "人文历史"
+  },
+  {
+    "title": "潮学古文",
+    "icon": "潮学古文_icon.webp",
+    "url": "https://www.chaoxue.cc",
+    "description": "历代中华古诗文典藏",
     "category": "人文历史"
   }
 ]

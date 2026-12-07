@@ -98,13 +98,6 @@
     "category": "图像处理"
   },
   {
-    "title": "麻雀AI工具箱",
-    "icon": "麻雀AI工具箱_icon.webp",
-    "url": "https://maquetool.cn",
-    "description": "视频与图片AI去水印",
-    "category": "图像处理"
-  },
-  {
     "title": "应用截图工坊",
     "icon": "应用截图工坊_icon.webp",
     "url": "https://appshotmaker.com",
@@ -126,13 +119,6 @@
     "category": "图像处理"
   },
   {
-    "title": "Remove bg",
-    "icon": "Remove_bg_icon.webp",
-    "url": "https://www.remove.bg/zh",
-    "description": "免费智能图片去除背景",
-    "category": "图像处理"
-  },
-  {
     "title": "证件照大师",
     "icon": "证件照大师_icon.webp",
     "url": "https://id-photo.cn",
@@ -140,10 +126,17 @@
     "category": "图像处理"
   },
   {
-    "title": "抠图侠",
-    "icon": "抠图侠_icon.webp",
-    "url": "https://koutuxia.com",
-    "description": "免费在线去除图片背景",
+    "title": "Canva",
+    "icon": "Canva_icon.webp",
+    "url": "https://www.canva.cn/features/remove-background",
+    "description": "智能识别去除图片背景",
+    "category": "图像处理"
+  },
+  {
+    "title": "Remove ac",
+    "icon": "Remove_ac_icon.webp",
+    "url": "https://remove.ac/zh",
+    "description": "免费在线图片背景消除",
     "category": "图像处理"
   }
 ]

@@ -166,5 +166,12 @@
     "url": "https://www.haobaike.net",
     "description": "生活知识问答分享平台",
     "category": "知识科普"
+  },
+  {
+    "title": "学种菜",
+    "icon": "学种菜_icon.webp",
+    "url": "https://www.xuezhongcai.com",
+    "description": "瓜果蔬菜种植技巧知识",
+    "category": "知识科普"
   }
 ]

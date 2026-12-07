@@ -10,7 +10,6 @@
     <title>即将离开本站</title>
     <link rel="apple-touch-icon" href="assets/picture/logo.svg" />
     <link rel="icon" href="assets/picture/logo.svg" type="image/svg+xml" />
-    <script src="src/scripts/security.js"></script>
     <style>
       /* ── 全局重置 ── */
       * {
@@ -45,6 +44,13 @@
         --bg-red: #452020;
         --color-blue: #6e96c9;
         --shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      }
+
+      /* ── 自定义鼠标指针 ── */
+      * {
+        cursor:
+          url("assets/picture/cursor.svg") 3 3,
+          default !important;
       }
 
       /* ── 页面固定居中 ── */
@@ -98,8 +104,8 @@
         margin-bottom: 20px;
       }
       .warning-icon {
-        width: 20px;
-        height: 20px;
+        width: 24px;
+        height: 24px;
         flex-shrink: 0;
       }
 
@@ -204,13 +210,13 @@
           viewBox="0 0 24 24"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
         >
           <path
-            d="M12 9V14M12 17.01L12.01 16.998M10.29 3.86L1.82 18C1.64537 18.3024 1.55296 18.6453 1.55199 18.9945C1.55101 19.3437 1.64151 19.6871 1.81441 19.9905C1.98732 20.2939 2.23643 20.5477 2.53719 20.7265C2.83795 20.9054 3.18001 21.0003 3.52919 21H20.4708C20.82 21.0003 21.162 20.9054 21.4628 20.7265C21.7636 20.5477 22.0127 20.2939 22.1856 19.9905C22.3585 19.6871 22.449 19.3437 22.448 18.9945C22.447 18.6453 22.3546 18.3024 22.18 18L13.71 3.86C13.5317 3.56611 13.2807 3.32312 12.9812 3.15448C12.6817 2.98585 12.3437 2.89725 12 2.89725C11.6563 2.89725 11.3183 2.98585 11.0188 3.15448C10.7193 3.32312 10.4683 3.56611 10.29 3.86Z"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
+            d="M12 10v3m0 3.25h.01M12 3 2.5 20h19zm.25 13.25a.25.25 0 1 1-.5 0 .25.25 0 0 1 .5 0"
           />
         </svg>
         <span>请注意您的账号和财产安全</span>
@@ -377,5 +383,6 @@
         }
       })();
     </script>
+    <script src="src/scripts/security.js"></script>
   </body>
 </html>

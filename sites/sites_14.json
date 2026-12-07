@@ -7,6 +7,13 @@
     "category": "图标符号"
   },
   {
+    "title": "svgl",
+    "icon": "svgl_icon.webp",
+    "url": "https://svgl.app",
+    "description": "开源主流品牌SVG徽标",
+    "category": "图标符号"
+  },
+  {
     "title": "Remix Icon",
     "icon": "Remix_Icon_icon.webp",
     "url": "https://remixicon.com",
@@ -14,10 +21,10 @@
     "category": "图标符号"
   },
   {
-    "title": "Emoji Directory",
-    "icon": "Emoji_Directory_icon.webp",
-    "url": "https://emojidir.com/zh-CN",
-    "description": "全平台系统表情符号",
+    "title": "Google Icons",
+    "icon": "Google_Icons_icon.webp",
+    "url": "https://fonts.google.com/icons",
+    "description": "谷歌开源界面设计图标",
     "category": "图标符号"
   },
   {
@@ -28,17 +35,17 @@
     "category": "图标符号"
   },
   {
-    "title": "Iconfont",
-    "icon": "Iconfont_icon.webp",
-    "url": "https://www.iconfont.cn",
-    "description": "阿里旗下矢量图标库",
-    "category": "图标符号"
-  },
-  {
     "title": "Icon Inspo",
     "icon": "Icon_Inspo_icon.webp",
     "url": "https://iconinspo.com",
     "description": "探索设计精美应用图标",
+    "category": "图标符号"
+  },
+  {
+    "title": "Iconfont",
+    "icon": "Iconfont_icon.webp",
+    "url": "https://www.iconfont.cn",
+    "description": "阿里旗下矢量图标库",
     "category": "图标符号"
   },
   {
@@ -60,13 +67,6 @@
     "icon": "yesicon_icon.webp",
     "url": "https://yesicon.app",
     "description": "231组开源免费图标库",
-    "category": "图标符号"
-  },
-  {
-    "title": "svgl",
-    "icon": "svgl_icon.webp",
-    "url": "https://svgl.app",
-    "description": "开源主流品牌SVG徽标",
     "category": "图标符号"
   },
   {
@@ -221,6 +221,20 @@
     "icon": "找国旗_icon.webp",
     "url": "https://www.zhaoguoqi.com",
     "description": "全球各国旗帜矢量素材",
+    "category": "图标符号"
+  },
+  {
+    "title": "Pikaicons",
+    "icon": "Pikaicons_icon.webp",
+    "url": "https://icon.pikaicons.com",
+    "description": "6000+手绘风SVG图标",
+    "category": "图标符号"
+  },
+  {
+    "title": "Kubai Icons",
+    "icon": "Kubai_Icons_icon.webp",
+    "url": "https://icons.kubai.design/zh",
+    "description": "悬停动效开源图标库",
     "category": "图标符号"
   }
 ]
