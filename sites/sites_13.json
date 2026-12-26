@@ -28,34 +28,6 @@
     "category": "创意设计"
   },
   {
-    "title": "M3E Canvas",
-    "icon": "M3E_Canvas_icon.webp",
-    "url": "https://lnkiai.github.io/m3e-canvas",
-    "description": "自定义构建 MD3 界面",
-    "category": "创意设计"
-  },
-  {
-    "title": "西瓜封面设计",
-    "icon": "西瓜封面设计_icon.webp",
-    "url": "https://cover.xgdh.cn",
-    "description": "专业封面设计工具",
-    "category": "创意设计"
-  },
-  {
-    "title": "中国传统配色",
-    "icon": "中国传统配色_icon.webp",
-    "url": "https://nevertoday.github.io/zhongguo-traditional-colors",
-    "description": "742张中国传统色色卡",
-    "category": "创意设计"
-  },
-  {
-    "title": "中国传统纹样图鉴",
-    "icon": "中国传统纹样图鉴_icon.webp",
-    "url": "https://wenyang.net",
-    "description": "500+张中国传统纹样图",
-    "category": "创意设计"
-  },
-  {
     "title": "UI Notes",
     "icon": "UI_Notes_icon.webp",
     "url": "https://uinotes.com",
@@ -66,7 +38,35 @@
     "title": "Stringers",
     "icon": "Stringers_icon.webp",
     "url": "https://stringers.io/styles",
-    "description": "301套高颜值 App 界面",
+    "description": "452套高颜值 App 界面",
+    "category": "创意设计"
+  },
+  {
+    "title": "世界传统色",
+    "icon": "世界传统色_icon.webp",
+    "url": "https://colors.xiaoxiaodong.ai",
+    "description": "世界各地传统色色卡",
+    "category": "创意设计"
+  },
+  {
+    "title": "中国传统纹样图鉴",
+    "icon": "中国传统纹样图鉴_icon.webp",
+    "url": "https://wenyang.net",
+    "description": "500+张中国传统纹样图",
+    "category": "创意设计"
+  },
+  {
+    "title": "M3E Canvas",
+    "icon": "M3E_Canvas_icon.webp",
+    "url": "https://lnkiai.github.io/m3e-canvas",
+    "description": "自定义构建 MD3 界面",
+    "category": "创意设计"
+  },
+  {
+    "title": "中国传统色",
+    "icon": "中国传统色_icon.webp",
+    "url": "https://colors.app.stdrc.cc",
+    "description": "中国传统色大色块图谱",
     "category": "创意设计"
   },
   {
@@ -80,21 +80,7 @@
     "title": "Color Hunt",
     "icon": "Color_Hunt_icon.webp",
     "url": "https://colorhunt.co",
-    "description": "精选配色方案分享平台",
-    "category": "创意设计"
-  },
-  {
-    "title": "Cover Page",
-    "icon": "Cover_Page_icon.webp",
-    "url": "https://www.coverpage.one",
-    "description": "封面图片创建工具",
-    "category": "创意设计"
-  },
-  {
-    "title": "Coverly",
-    "icon": "Coverly_icon.webp",
-    "url": "https://coverly.79px.com",
-    "description": "文章封面图制作工具",
+    "description": "精选配色方案灵感平台",
     "category": "创意设计"
   },
   {
@@ -109,6 +95,20 @@
     "icon": "Rare_UI_icon.webp",
     "url": "https://www.rareui.com",
     "description": "开源 React 动画组件",
+    "category": "创意设计"
+  },
+  {
+    "title": "Transitions",
+    "icon": "Transitions_icon.webp",
+    "url": "https://transitions.dev",
+    "description": "网页交互动效素材库",
+    "category": "创意设计"
+  },
+  {
+    "title": "Shadcn UI",
+    "icon": "Shadcn_UI_icon.webp",
+    "url": "https://ui.shadcn.com",
+    "description": "可定制的网页组件库",
     "category": "创意设计"
   },
   {
@@ -137,20 +137,6 @@
     "icon": "OneWorks_Avatar_icon.webp",
     "url": "https://oneworks.cloud/avatar",
     "description": "开源 3D 头像编辑器",
-    "category": "创意设计"
-  },
-  {
-    "title": "Transitions",
-    "icon": "Transitions_icon.webp",
-    "url": "https://transitions.dev",
-    "description": "网页交互动效素材库",
-    "category": "创意设计"
-  },
-  {
-    "title": "Shadcn UI",
-    "icon": "Shadcn_UI_icon.webp",
-    "url": "https://ui.shadcn.com",
-    "description": "可定制的网页组件库",
     "category": "创意设计"
   },
   {
@@ -210,10 +196,59 @@
     "category": "创意设计"
   },
   {
+    "title": "Animation Handbook",
+    "icon": "Animation_Handbook_icon.webp",
+    "url": "https://matinmonshizadeh.github.io/animation-handbook",
+    "description": "网页动画技巧视觉手册",
+    "category": "创意设计"
+  },
+  {
+    "title": "Tone UI",
+    "icon": "Tone_UI_icon.webp",
+    "url": "https://tonenote.chendahuang.com/zh",
+    "description": "开源 React 设计系统",
+    "category": "创意设计"
+  },
+  {
     "title": "ScreenBench",
     "icon": "ScreenBench_icon.webp",
     "url": "https://screenbench.dev",
-    "description": "42套多屏 UI 设计系统",
+    "description": "100套多屏 UI 设计系统",
+    "category": "创意设计"
+  },
+  {
+    "title": "UINice",
+    "icon": "UINice_icon.webp",
+    "url": "https://uinice.com/zh",
+    "description": "原创可商用设计系统",
+    "category": "创意设计"
+  },
+  {
+    "title": "Dinggao",
+    "icon": "Dinggao_icon.webp",
+    "url": "https://dinggao.design",
+    "description": "60fps UI 动效定稿组件",
+    "category": "创意设计"
+  },
+  {
+    "title": "halfxai UI",
+    "icon": "halfxai_UI_icon.webp",
+    "url": "https://ui.halfxai.com",
+    "description": "零依赖原创动效组件",
+    "category": "创意设计"
+  },
+  {
+    "title": "DawnUI",
+    "icon": "DawnUI_icon.webp",
+    "url": "https://dawnui.csuyincs.dpdns.org",
+    "description": "纯原生微交互创意组件",
+    "category": "创意设计"
+  },
+  {
+    "title": "Stringers",
+    "icon": "Stringers_icon.webp",
+    "url": "https://stringers.io/motion",
+    "description": "移动端 60fps 交互动效",
     "category": "创意设计"
   }
 ]

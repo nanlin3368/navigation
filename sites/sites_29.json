@@ -147,10 +147,24 @@
     "category": "安卓专区"
   },
   {
+    "title": "揪咪",
+    "icon": "揪咪_icon.webp",
+    "url": "https://github.com/ybblab/Jiumi",
+    "description": "权限访问监测与管理",
+    "category": "安卓专区"
+  },
+  {
     "title": "Canta",
     "icon": "Canta_icon.webp",
     "url": "https://github.com/samolego/Canta",
     "description": "免Root预装应用卸载",
+    "category": "安卓专区"
+  },
+  {
+    "title": "遥测组件清理",
+    "icon": "遥测组件清理_icon.webp",
+    "url": "https://github.com/Eynnzerr/TelemetryCleaner",
+    "description": "清除隐私数据收集模块",
     "category": "安卓专区"
   },
   {
@@ -326,6 +340,13 @@
     "icon": "Operit_AI_icon.webp",
     "url": "https://github.com/AAswordman/Operit",
     "description": "智能化移动交互助手",
+    "category": "安卓专区"
+  },
+  {
+    "title": "DSH Go",
+    "icon": "DSH_Go_icon.webp",
+    "url": "https://github.com/ccch1mneyyy/dsh-Go",
+    "description": "手机端多智能体控制台",
     "category": "安卓专区"
   },
   {

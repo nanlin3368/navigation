@@ -2,7 +2,7 @@
   {
     "title": "王牌竞速情报站",
     "icon": "王牌竞速情报站_icon.webp",
-    "url": "https://reca.seimu.cn/ace-racer/home",
+    "url": "https://www.taptap.cn/tools/36615",
     "description": "王牌竞速玩家情报资料",
     "category": "休闲娱乐"
   },
@@ -168,17 +168,24 @@
     "category": "休闲娱乐"
   },
   {
-    "title": "Bird Song",
-    "icon": "Bird_Song_icon.webp",
-    "url": "https://bird-song.org",
-    "description": "鸟鸣自然白噪音调节",
-    "category": "休闲娱乐"
-  },
-  {
     "title": "扑克牌游戏",
     "icon": "扑克牌游戏_icon.webp",
     "url": "https://wanpai.fun",
     "description": "扑克牌游戏经典玩法",
+    "category": "休闲娱乐"
+  },
+  {
+    "title": "Mini Games",
+    "icon": "Mini_Games_icon.webp",
+    "url": "https://cholf5.github.io/minigames",
+    "description": "免注册开源小游戏合集",
+    "category": "休闲娱乐"
+  },
+  {
+    "title": "Bird Song",
+    "icon": "Bird_Song_icon.webp",
+    "url": "https://bird-song.org",
+    "description": "鸟鸣自然白噪音调节",
     "category": "休闲娱乐"
   }
 ]

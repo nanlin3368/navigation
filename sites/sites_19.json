@@ -208,5 +208,12 @@
     "url": "https://lszb.kimi.site",
     "description": "初高中历史知识答题",
     "category": "学习教育"
+  },
+  {
+    "title": "中文教科书",
+    "icon": "中文教科书_icon.webp",
+    "url": "https://textbook.synaiv.com",
+    "description": "中小学电子教科书",
+    "category": "学习教育"
   }
 ]

@@ -91,6 +91,13 @@
     "category": "动漫次元"
   },
   {
+    "title": "vivyTV",
+    "icon": "vivyTV_icon.webp",
+    "url": "https://vivyv.com",
+    "description": "新番动画免费高清播放",
+    "category": "动漫次元"
+  },
+  {
     "title": "SomeACG",
     "icon": "SomeACG_icon.webp",
     "url": "https://www.someacg.top",

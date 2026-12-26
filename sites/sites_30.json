@@ -320,5 +320,33 @@
     "url": "https://webicon.cc",
     "description": "免费获取任意网站图标",
     "category": "实用扩展"
+  },
+  {
+    "title": "Excalidraw",
+    "icon": "Excalidraw_icon.webp",
+    "url": "https://excalidraw.com",
+    "description": "虚拟白板图表绘制工具",
+    "category": "实用扩展"
+  },
+  {
+    "title": "西瓜封面设计",
+    "icon": "西瓜封面设计_icon.webp",
+    "url": "https://cover.xgdh.cn",
+    "description": "专业封面设计工具",
+    "category": "实用扩展"
+  },
+  {
+    "title": "Cover Page",
+    "icon": "Cover_Page_icon.webp",
+    "url": "https://www.coverpage.one",
+    "description": "封面图片创建工具",
+    "category": "实用扩展"
+  },
+  {
+    "title": "Coverly",
+    "icon": "Coverly_icon.webp",
+    "url": "https://coverly.79px.com",
+    "description": "文章封面图制作工具",
+    "category": "实用扩展"
   }
 ]

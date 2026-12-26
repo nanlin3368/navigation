@@ -45,9 +45,9 @@
          ════════════════════════════════════════════════════════ */
 
       * {
-        box-sizing: border-box;
         margin: 0;
         padding: 0;
+        box-sizing: border-box;
         font-family:
           "SF Pro Display", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
         -webkit-tap-highlight-color: transparent;
@@ -768,7 +768,7 @@
         color: var(--text-sub);
       }
 
-      /* ── 最近访问清空按钮 ── */
+      /* ── "最近访问"清空按钮 ── */
       .recent-clear-btn {
         margin-left: auto;
         background: transparent;
@@ -781,8 +781,35 @@
         cursor: pointer;
       }
       .recent-clear-btn:hover {
-        color: var(--color);
         border-color: var(--color);
+        color: var(--color);
+      }
+
+      /* ── 45°斜边删除按钮 ── */
+      .card-recent-del {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: 30px;
+        height: 30px;
+        padding: 0 4px 4px 0;
+        border: none;
+        background: var(--border);
+        color: var(--text-sub);
+        display: flex;
+        align-items: flex-end;
+        justify-content: flex-end;
+        clip-path: polygon(100% 0, 100% 100%, 0 100%);
+        z-index: 2;
+      }
+      .card-recent-del svg {
+        width: 11px;
+        height: 11px;
+        stroke-width: 2;
+      }
+      .card-recent-del:hover {
+        background: #ef4444;
+        color: #fff;
       }
 
       /* ── 底部页脚 ── */
@@ -1451,21 +1478,22 @@
         transform: translateX(-50%) translateY(20px);
         background: var(--tip-bg);
         color: var(--tip-text);
-        padding: 12px 26px;
-        border-radius: 50px;
-        font-size: 0.92rem;
+        padding: 12px 24px 12px;
+        border-radius: 12px;
+        font-size: 0.93rem;
         font-weight: 600;
         letter-spacing: 0.01em;
         white-space: nowrap;
         opacity: 0;
         pointer-events: none;
-        z-index: 9999;
+        z-index: 999;
         transition:
           opacity 0.25s ease,
           transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
         display: flex;
         align-items: center;
-        gap: 8px;
+        gap: 6px;
+        overflow: hidden;
       }
       #copyLinkToast img {
         width: 18px;
@@ -1476,6 +1504,26 @@
       #copyLinkToast.show {
         opacity: 1;
         transform: translateX(-50%) translateY(0);
+      }
+      #copyLinkToast::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 3px;
+        background: #22c55e;
+        width: 100%;
+      }
+      #copyLinkToast.show::after {
+        animation: toastProgress 1.5s linear forwards;
+      }
+      @keyframes toastProgress {
+        0% {
+          width: 100%;
+        }
+        100% {
+          width: 0%;
+        }
       }
 
       /* ════════════════════════════════════════════════════════
@@ -2951,7 +2999,6 @@
         typeof SB_ENGINE_META !== "undefined" ? SB_ENGINE_META : {};
       let currentEngine = "local";
 
-      // ── DOM 引用 ──
       const engineTrigger = document.getElementById("engineTrigger");
       const engineDropdown = document.getElementById("engineDropdown");
       const engineGrid = document.getElementById("engineGrid");
@@ -2972,6 +3019,7 @@
       const CACHE_MAX = 50;
       const cache = new Map();
 
+      // ── 搜索辅助与缓存函数 ──
       function getCached(query) {
         const entry = cache.get(query);
         if (entry && Date.now() - entry.time < CACHE_DURATION)
@@ -2999,19 +3047,11 @@
         searchClear.classList.remove("visible");
       }
 
-      // ── 搜索栏清除按钮处理 ──
-      searchClear.addEventListener("click", () => {
-        if (currentEngine !== "local") {
-          clearSearchAndSuggestions();
-          searchBox.focus();
-          return;
-        }
-
-        searchBox.value = "";
-        searchClear.classList.remove("visible");
-        searchBox.focus();
-        renderCurrentCategory();
-      });
+      function escapeHtml(text) {
+        const div = document.createElement("div");
+        div.textContent = text;
+        return div.innerHTML;
+      }
 
       // ── 搜索引擎切换按钮显示状态 ──
       function setTriggerLocal() {
@@ -3049,9 +3089,6 @@
         });
       }
 
-      buildEngineGrid();
-      setTriggerLocal();
-
       // ── 搜索引擎切换 ──
       function selectEngine(key) {
         currentEngine = key;
@@ -3079,11 +3116,6 @@
         onEngineChange();
       }
 
-      engineLocal.addEventListener("click", (e) => {
-        e.stopPropagation();
-        selectEngine("local");
-      });
-
       // ── 搜索引擎下拉面板开合 ──
       function resetDropdownUI() {
         engineDropdown.classList.remove("open");
@@ -3110,16 +3142,6 @@
         }
       }
 
-      engineTrigger.addEventListener("click", (e) => {
-        e.stopPropagation();
-
-        if (LayerManager.isOpen("engineDropdown")) {
-          closeDropdown();
-        } else {
-          openDropdown();
-        }
-      });
-
       // ── 执行全网搜索 ──
       function doWebSearch(query = null) {
         const q =
@@ -3130,9 +3152,7 @@
         if (fn) window.open(fn(q), "_blank", "noopener");
       }
 
-      searchSubmit.addEventListener("click", () => doWebSearch());
-
-      // ── 搜索联想词主流程 ──
+      // ── 搜索联想词渲染 ──
       function selectSuggestion(text) {
         if (!text) return;
 
@@ -3158,12 +3178,6 @@
           });
           suggestionsList.appendChild(li);
         });
-      }
-
-      function escapeHtml(text) {
-        const div = document.createElement("div");
-        div.textContent = text;
-        return div.innerHTML;
       }
 
       function openSuggestions() {
@@ -3355,6 +3369,37 @@
         }
       }
 
+      // ── 搜索栏事件绑定 ──
+      searchClear.addEventListener("click", () => {
+        if (currentEngine !== "local") {
+          clearSearchAndSuggestions();
+          searchBox.focus();
+          return;
+        }
+
+        searchBox.value = "";
+        searchClear.classList.remove("visible");
+        searchBox.focus();
+        renderCurrentCategory();
+      });
+
+      engineLocal.addEventListener("click", (e) => {
+        e.stopPropagation();
+        selectEngine("local");
+      });
+
+      engineTrigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+
+        if (LayerManager.isOpen("engineDropdown")) {
+          closeDropdown();
+        } else {
+          openDropdown();
+        }
+      });
+
+      searchSubmit.addEventListener("click", () => doWebSearch());
+
       searchBox.addEventListener("compositionstart", () => {
         isComposing = true;
       });
@@ -3369,7 +3414,6 @@
         }
       });
 
-      // ── 搜索框聚焦处理 ──
       searchBox.addEventListener("focus", function () {
         if (currentEngine !== "local") {
           const query = this.value.trim();
@@ -3380,7 +3424,6 @@
         }
       });
 
-      // ── 回车键提交搜索 ──
       searchBox.addEventListener("keydown", function (e) {
         if (e.key === "Enter") {
           if (currentEngine !== "local") {
@@ -3390,7 +3433,6 @@
         }
       });
 
-      // ── 搜索框输入处理 ──
       searchBox.addEventListener("input", function () {
         updateClearBtn();
 
@@ -3409,6 +3451,9 @@
           onSearchInput();
         }
       });
+
+      buildEngineGrid();
+      setTriggerLocal();
 
       /* ════════════════════════════════════════════════════════
          §B  分类数据加载、卡片渲染与切换
@@ -3449,7 +3494,104 @@
         localStorage.setItem(RECENT_KEY, JSON.stringify(recent));
       };
 
-      // ── 静默同步一次最近访问 ──
+      // ── 创建站点卡片节点 ──
+      function buildCard(site, isRecent) {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        if (isRecent) {
+          card.dataset.recent = "1";
+          card.dataset.url = site.url || "";
+        }
+
+        const iconHtml = site.icon
+          ? `<img class="card-icon" src="assets/siteicons/${site.icon}" alt="${site.title}" loading="lazy" onerror="this.outerHTML='<span class=\\'card-icon-sk\\'></span>'">`
+          : `<span class="card-icon-sk"></span>`;
+
+        const deleteBtnHtml = isRecent
+          ? `<button class="card-recent-del" type="button" aria-label="删除该访问记录"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18m-11 5v4m4-4v4m5-9-1.5 13.5h-11L5 7m3 0a4 4 0 1 1 8 0"/></svg></button>`
+          : "";
+
+        card.innerHTML = `
+          ${iconHtml}
+          <h3 class="card-title">${site.title || ""}</h3>
+          <p class="card-desc">${site.description || ""}</p>
+          ${deleteBtnHtml}
+        `;
+
+        if (isRecent) {
+          card
+            .querySelector(".card-recent-del")
+            .addEventListener("click", (e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              removeRecentByUrl(site.url);
+            });
+        }
+
+        card.addEventListener("click", function () {
+          if (!isRecent) {
+            saveRecent(site);
+            refreshRecentUI();
+          }
+
+          const url = `go.html?url=${encodeURIComponent(site.url)}`;
+          window.open(url, "_blank", "noopener,noreferrer");
+        });
+
+        return card;
+      }
+
+      // ── 创建分组标题节点 ──
+      function buildGroupHeader(catId) {
+        const btn = document.querySelector(`.cat-btn[data-id="${catId}"]`);
+
+        const header = document.createElement("div");
+        header.className = "section-header";
+        header.innerHTML = `
+          <div class="section-icon">
+            <img src="${btn.querySelector(".cat-icon")?.getAttribute("src") || ""}" alt="" onerror="this.style.display='none'" />
+          </div>
+          <div class="section-info">
+            <div class="section-name">${btn.querySelector(".cat-text")?.textContent.trim() || ""}</div>
+            <div class="section-desc">${btn.dataset.desc || ""}</div>
+          </div>
+        `;
+
+        return header;
+      }
+
+      // ── 创建"最近访问"标题节点 ──
+      function buildRecentHeader() {
+        const header = document.createElement("div");
+        header.className = "section-header";
+        header.style.gridColumn = "1 / -1";
+        header.dataset.recentHeader = "1";
+
+        header.innerHTML = `
+          <div class="section-icon">
+            <img src="assets/svgicons/recently.svg" alt="" onerror="this.style.display='none'" />
+          </div>
+          <div class="section-info">
+            <div class="section-name">最近访问</div>
+            <div class="section-desc">历史访问记录与常去站点</div>
+          </div>
+          <button class="recent-clear-btn" id="recentClearBtn">清空</button>
+        `;
+
+        header
+          .querySelector("#recentClearBtn")
+          .addEventListener("click", (e) => {
+            e.stopPropagation();
+            _recentCache = [];
+            localStorage.removeItem(RECENT_KEY);
+            renderCurrentCategory();
+          });
+
+        return header;
+      }
+
+      // ── 静默同步一次"最近访问" ──
       function syncRecentCache() {
         let recent = getRecent();
         if (!recent.length) return;
@@ -3481,88 +3623,46 @@
         }
       }
 
-      // ── 获取分类图标与名称 ──
-      function getCategoryMeta(catId) {
-        const btn = document.querySelector(`.cat-btn[data-id="${catId}"]`);
-        return {
-          icon:
-            btn?.querySelector(".cat-icon")?.getAttribute("src") ||
-            "assets/svgicons/more.svg",
-          name: btn?.querySelector(".cat-text")?.textContent.trim() || "其他",
-          desc: btn?.dataset.desc || "探索更多",
-        };
+      // ── 局部刷新"最近访问"区域 ──
+      function refreshRecentUI() {
+        if (currentCatId !== "0" || searchBox.value.trim()) return;
+
+        const recent = getRecent();
+        if (!recent.length) return;
+
+        grid
+          .querySelectorAll(
+            '.card[data-recent="1"], .section-header[data-recent-header="1"]',
+          )
+          .forEach((el) => el.remove());
+
+        const frag = document.createDocumentFragment();
+        frag.appendChild(buildRecentHeader());
+        recent.forEach((item) => frag.appendChild(buildCard(item, true)));
+        grid.insertBefore(frag, grid.firstChild);
       }
 
-      // ── 创建站点卡片节点 ──
-      function buildCard(site) {
-        const card = document.createElement("div");
-        card.className = "card";
+      // ── 删除单条"最近访问"记录 ──
+      function removeRecentByUrl(url) {
+        const recent = getRecent().filter((item) => item.url !== url);
+        _recentCache = recent;
+        localStorage.setItem(RECENT_KEY, JSON.stringify(recent));
 
-        const iconHtml = site.icon
-          ? `<img class="card-icon" src="assets/siteicons/${site.icon}" alt="${site.title}" loading="lazy" onerror="this.outerHTML='<span class=\\'card-icon-sk\\'></span>'">`
-          : `<span class="card-icon-sk"></span>`;
-
-        card.innerHTML = `
-          ${iconHtml}
-          <h3 class="card-title">${site.title || ""}</h3>
-          <p class="card-desc">${site.description || ""}</p>
-        `;
-
-        card.addEventListener("click", function () {
-          saveRecent(site);
-          const url = `go.html?url=${encodeURIComponent(site.url)}`;
-          window.open(url, "_blank", "noopener,noreferrer");
+        grid.querySelectorAll('.card[data-recent="1"]').forEach((card) => {
+          if (card.dataset.url === url) card.remove();
         });
 
-        return card;
-      }
+        if (recent.length === 0) {
+          const header = grid.querySelector(
+            '.section-header[data-recent-header="1"]',
+          );
+          if (header) header.remove();
 
-      // ── 创建分组标题节点 ──
-      function buildGroupHeader(catId) {
-        const header = document.createElement("div");
-        header.className = "section-header";
-
-        const meta = getCategoryMeta(catId);
-        header.innerHTML = `
-          <div class="section-icon">
-            <img src="${meta.icon}" alt="" onerror="this.style.display='none'" />
-          </div>
-          <div class="section-info">
-            <div class="section-name">${meta.name}</div>
-            <div class="section-desc">${meta.desc}</div>
-          </div>
-        `;
-
-        return header;
-      }
-
-      // ── 创建最近访问标题节点 ──
-      function buildRecentHeader() {
-        const header = document.createElement("div");
-        header.className = "section-header";
-        header.style.gridColumn = "1 / -1";
-
-        header.innerHTML = `
-          <div class="section-icon">
-            <img src="assets/svgicons/recently.svg" alt="" onerror="this.style.display='none'" />
-          </div>
-          <div class="section-info">
-            <div class="section-name">最近访问</div>
-            <div class="section-desc">历史访问记录与常去站点</div>
-          </div>
-          <button class="recent-clear-btn" id="recentClearBtn">清空</button>
-        `;
-
-        header
-          .querySelector("#recentClearBtn")
-          .addEventListener("click", (e) => {
-            e.stopPropagation();
-            _recentCache = [];
-            localStorage.removeItem(RECENT_KEY);
-            renderCurrentCategory();
-          });
-
-        return header;
+          const hasVisible = [...grid.children].some(
+            (el) => !el.classList.contains("lazy-sentinel"),
+          );
+          if (!hasVisible) renderCurrentCategory();
+        }
       }
 
       // ── 渲染当前分类 ──
@@ -3599,7 +3699,11 @@
           if (recent.length > 0) {
             structuredList.push({ type: "recent-header" });
             recent.forEach((item) => {
-              structuredList.push({ type: "card", data: item });
+              structuredList.push({
+                type: "card",
+                data: item,
+                isRecent: true,
+              });
             });
           }
         }
@@ -3670,7 +3774,7 @@
             node = buildGroupHeader(item.id);
             node.style.gridColumn = "1 / -1";
           } else {
-            node = buildCard(item.data);
+            node = buildCard(item.data, item.isRecent);
           }
           frag.appendChild(node);
         });
@@ -3787,12 +3891,14 @@
          §C  浮层元素：双图标切换、滚动反馈、功能菜单
          ════════════════════════════════════════════════════════ */
 
-      // ── 默认=项目地址，滚动后=回到顶部 ──
       const fabTopBtn = document.getElementById("fabTop");
+      const settingsFabBtn = document.getElementById("settingsFab");
+      const settingsFabGroup = document.getElementById("settingsFabGroup");
       const SCROLL_THRESHOLD = 300;
       const mainContentEl = document.querySelector(".main");
       const GITHUB_URL = "https://github.com/nanlin3368/navigation/";
 
+      // ── 默认=项目地址，滚动后=回到顶部 ──
       function syncTopButton() {
         const st =
           window.innerWidth >= DESKTOP_BP
@@ -3872,9 +3978,6 @@
       );
 
       // ── 功能菜单展开与收起 ──
-      const settingsFabBtn = document.getElementById("settingsFab");
-      const settingsFabGroup = document.getElementById("settingsFabGroup");
-
       settingsFabBtn.addEventListener("click", function (e) {
         closeDropdown();
         e.stopPropagation();
@@ -4203,6 +4306,9 @@
 
       function showCopyToast() {
         if (_copyToastTimer) clearTimeout(_copyToastTimer);
+
+        copyLinkToast.classList.remove("show");
+        void copyLinkToast.offsetWidth;
 
         copyLinkToast.classList.add("show");
         _copyToastTimer = setTimeout(() => {

@@ -82,5 +82,12 @@
     "url": "https://www.crxsoso.com",
     "description": "浏览器扩展插件下载",
     "category": "应用下载"
+  },
+  {
+    "title": "GitHub Store",
+    "icon": "GitHub_Store_icon.webp",
+    "url": "https://git.hiwiki.org",
+    "description": "GitHub 开源软件商店",
+    "category": "应用下载"
   }
 ]
